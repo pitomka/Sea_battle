@@ -37,5 +37,15 @@ namespace battle_ship.all_form
         {
             draw.GridDrawing(e.Graphics);
         }
+
+        private void pictureBox1_MouseClick(object sender, MouseEventArgs e)
+        {
+            draw.Capture_outside(pictureBox1, e);
+        }
+
+        private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
+        {
+            draw.Capture_outside(pictureBox2, e);
+        }
     }
 }

@@ -5,22 +5,33 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using static battle_ship.all_form.battle_form;
 
 namespace battle_ship.logic
 {
     public class drawing_grid
     {
-        private const int GridSize = 12;
-        private const int CellSize = 35;
-        private State_Ship[,] playerGrid = new State_Ship[GridSize, GridSize];
+        private readonly int _GridSize;
+        private readonly int _CellSize;
+        private State_Ship[,] playerGrid;
+
+        public drawing_grid(int GridSize = 12, int cellsize = 35)
+        {
+            _GridSize = GridSize;
+            playerGrid = new State_Ship[_GridSize, _GridSize];
+            _CellSize = cellsize;
+        }
+        
+
+
         public void GridDrawing(Graphics graphics)
         {
-            for (int row = 0; row < GridSize; row++)
+            for (int row = 0; row < _GridSize; row++)
             {
-                for (int column = 0; column < GridSize; column++)
+                for (int column = 0; column < _GridSize; column++)
                 {
-                    Rectangle rectangle = new Rectangle(column * CellSize, row * CellSize, CellSize, CellSize); // x, y, width, height
+                    Rectangle rectangle = new Rectangle(column * _CellSize, row * _CellSize, _CellSize, _CellSize); // x, y, width, height
 
                     switch (playerGrid[row, column])
                     {
@@ -30,7 +41,7 @@ namespace battle_ship.logic
 
                         case State_Ship.miss:
                             int dotSize = 8;
-                            int offset = (CellSize - dotSize) / 2;
+                            int offset = (_CellSize - dotSize) / 2;
                             graphics.FillEllipse(Brushes.Black, rectangle.X + offset, rectangle.Y + offset, dotSize, dotSize);
                             break;
 
@@ -48,6 +59,26 @@ namespace battle_ship.logic
 
                 }
             }
+        }
+
+        public void Capture_outside(PictureBox pictureBox1, MouseEventArgs eventMouse)
+        {
+            int column = eventMouse.X / _CellSize;
+            int row = eventMouse.Y / _CellSize;
+
+            if (column < 0 || column >= _GridSize || row < 0 || row >= _GridSize)
+                return;
+
+            if (playerGrid[row, column] == State_Ship.none)
+            {
+                playerGrid[row, column] = State_Ship.hit;
+            } 
+            else if (playerGrid[row, column] == State_Ship.none)
+            {
+                playerGrid[row, column] = State_Ship.hit;
+            }
+
+            pictureBox1.Invalidate();
         }
     }
 }

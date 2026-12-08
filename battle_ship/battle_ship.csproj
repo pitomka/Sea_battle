@@ -46,11 +46,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="all form\arrangement_ship.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\arrangement_ship.Designer.cs">
+      <DependentUpon>arrangement_ship.cs</DependentUpon>
+    </Compile>
     <Compile Include="all form\battle_form.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="all form\battle_form.Designer.cs">
       <DependentUpon>battle_form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="all form\battle_form_extended.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\battle_form_extended.Designer.cs">
+      <DependentUpon>battle_form_extended.cs</DependentUpon>
     </Compile>
     <Compile Include="all form\Menu.cs">
       <SubType>Form</SubType>
@@ -58,14 +70,29 @@
     <Compile Include="all form\Menu.Designer.cs">
       <DependentUpon>Menu.cs</DependentUpon>
     </Compile>
+    <Compile Include="all form\mode_select.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\mode_select.Designer.cs">
+      <DependentUpon>mode_select.cs</DependentUpon>
+    </Compile>
     <Compile Include="logic\drawing_grid.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="all form\arrangement_ship.resx">
+      <DependentUpon>arrangement_ship.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="all form\battle_form.resx">
       <DependentUpon>battle_form.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="all form\battle_form_extended.resx">
+      <DependentUpon>battle_form_extended.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="all form\Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="all form\mode_select.resx">
+      <DependentUpon>mode_select.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

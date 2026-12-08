@@ -20,9 +20,9 @@ namespace battle_ship
 
         private void button1_Click(object sender, EventArgs e)
         {
-            battle_form battle = new battle_form();
+            mode_select select = new mode_select();
             this.Visible = false;
-            battle.ShowDialog();
+            select.ShowDialog();
             this.Visible = true;
         }
     }
