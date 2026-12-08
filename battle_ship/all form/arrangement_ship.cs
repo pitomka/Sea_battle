@@ -1,4 +1,5 @@
-﻿using System;
+﻿using battle_ship.logic;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,12 @@ namespace battle_ship.all_form
         public arrangement_ship()
         {
             InitializeComponent();
+        }
+
+        private void pictureBox1_Paint(object sender, PaintEventArgs e)
+        {
+            drawing_grid draw = new drawing_grid();
+            draw.GridDrawing(e.Graphics);
         }
     }
 }

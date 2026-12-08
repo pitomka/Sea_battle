@@ -52,6 +52,12 @@
     <Compile Include="all form\arrangement_ship.Designer.cs">
       <DependentUpon>arrangement_ship.cs</DependentUpon>
     </Compile>
+    <Compile Include="all form\arrangement_ship_extended.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\arrangement_ship_extended.Designer.cs">
+      <DependentUpon>arrangement_ship_extended.cs</DependentUpon>
+    </Compile>
     <Compile Include="all form\battle_form.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -81,6 +87,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="all form\arrangement_ship.resx">
       <DependentUpon>arrangement_ship.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="all form\arrangement_ship_extended.resx">
+      <DependentUpon>arrangement_ship_extended.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="all form\battle_form.resx">
       <DependentUpon>battle_form.cs</DependentUpon>
@@ -116,6 +125,17 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Content Include="img\fon-ship.jpg" />
+    <Content Include="img\reboot.png" />
+    <Content Include="img\ship-main.png" />
+    <Content Include="img\ship1_1.png" />
+    <Content Include="img\ship2_1.png" />
+    <Content Include="img\ship2_2.png" />
+    <Content Include="img\ship3_1.png" />
+    <Content Include="img\ship3_2.png" />
+    <Content Include="img\ship4_1.png" />
+    <Content Include="img\ship5_1.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

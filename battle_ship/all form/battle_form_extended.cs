@@ -13,13 +13,6 @@ namespace battle_ship.all_form
 {
     public partial class battle_form_extended : Form
     {
-        public enum State_Ship
-        {
-            none,
-            ship,
-            miss,
-            hit
-        }
 
         public drawing_grid draw = new drawing_grid(17, 25);
 

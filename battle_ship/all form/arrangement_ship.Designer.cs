@@ -175,6 +175,7 @@
             this.pictureBox1.Size = new System.Drawing.Size(450, 450);
             this.pictureBox1.TabIndex = 14;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.Paint += new System.Windows.Forms.PaintEventHandler(this.pictureBox1_Paint);
             // 
             // label13
             // 
@@ -194,7 +195,7 @@
             this.button1.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button1.BackgroundImage")));
             this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.Location = new System.Drawing.Point(485, 518);
+            this.button1.Location = new System.Drawing.Point(458, 491);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(64, 51);
             this.button1.TabIndex = 28;

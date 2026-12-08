@@ -19,17 +19,17 @@ namespace battle_ship.all_form
 
         private void button1_Click(object sender, EventArgs e)
         {
-            battle_form battle = new battle_form();
+            arrangement_ship arrangement = new arrangement_ship();
             this.Visible = false;
-            battle.ShowDialog();
+            arrangement.ShowDialog();
             this.Visible = true;
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            battle_form_extended extended = new battle_form_extended();
+            arrangement_ship_extended arrangement = new arrangement_ship_extended();
             this.Visible = false;
-            extended.ShowDialog();
+            arrangement.ShowDialog();
             this.Visible = true;
         }
     }
