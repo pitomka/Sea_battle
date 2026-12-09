@@ -41,12 +41,31 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label13 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.Ship1_1 = new System.Windows.Forms.PictureBox();
+            this.Ship2_3 = new System.Windows.Forms.PictureBox();
+            this.Ship2_2 = new System.Windows.Forms.PictureBox();
+            this.Ship2_1 = new System.Windows.Forms.PictureBox();
+            this.Ship3_2 = new System.Windows.Forms.PictureBox();
+            this.Ship3_1 = new System.Windows.Forms.PictureBox();
             this.Ship4_1 = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.button1 = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.Ship1_2 = new System.Windows.Forms.PictureBox();
+            this.Ship1_3 = new System.Windows.Forms.PictureBox();
+            this.Ship1_4 = new System.Windows.Forms.PictureBox();
+            this.button2 = new System.Windows.Forms.Button();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship3_2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship3_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship4_1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_4)).BeginInit();
             this.SuspendLayout();
             // 
             // label12
@@ -169,20 +188,6 @@
             this.label1.TabIndex = 15;
             this.label1.Text = "A";
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox1.Location = new System.Drawing.Point(29, 119);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(450, 450);
-            this.pictureBox1.TabIndex = 14;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.DragDrop += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragDrop);
-            this.pictureBox1.DragEnter += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragEnter);
-            this.pictureBox1.DragOver += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragOver);
-            this.pictureBox1.DragLeave += new System.EventHandler(this.pictureBox1_DragLeave);
-            this.pictureBox1.Paint += new System.Windows.Forms.PaintEventHandler(this.pictureBox1_Paint);
-            // 
             // label13
             // 
             this.label13.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -193,6 +198,90 @@
             this.label13.Size = new System.Drawing.Size(165, 20);
             this.label13.TabIndex = 27;
             this.label13.Text = "Расставьте корабли";
+            // 
+            // Ship1_1
+            // 
+            this.Ship1_1.Image = global::battle_ship.Properties.Resources.ship1_1;
+            this.Ship1_1.Location = new System.Drawing.Point(544, 325);
+            this.Ship1_1.Name = "Ship1_1";
+            this.Ship1_1.Size = new System.Drawing.Size(34, 34);
+            this.Ship1_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_1.TabIndex = 35;
+            this.Ship1_1.TabStop = false;
+            this.Ship1_1.Tag = "1";
+            this.Ship1_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship1_1_MouseDown);
+            // 
+            // Ship2_3
+            // 
+            this.Ship2_3.Image = global::battle_ship.Properties.Resources.ship2_2;
+            this.Ship2_3.Location = new System.Drawing.Point(672, 277);
+            this.Ship2_3.Name = "Ship2_3";
+            this.Ship2_3.Size = new System.Drawing.Size(80, 30);
+            this.Ship2_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_3.TabIndex = 34;
+            this.Ship2_3.TabStop = false;
+            this.Ship2_3.Tag = "2";
+            this.Ship2_3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship2_3_MouseDown);
+            // 
+            // Ship2_2
+            // 
+            this.Ship2_2.Image = global::battle_ship.Properties.Resources.ship2_11;
+            this.Ship2_2.Location = new System.Drawing.Point(722, 201);
+            this.Ship2_2.Name = "Ship2_2";
+            this.Ship2_2.Size = new System.Drawing.Size(30, 70);
+            this.Ship2_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_2.TabIndex = 33;
+            this.Ship2_2.TabStop = false;
+            this.Ship2_2.Tag = "2";
+            this.Ship2_2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship2_2_MouseDown);
+            // 
+            // Ship2_1
+            // 
+            this.Ship2_1.Image = global::battle_ship.Properties.Resources.ship2_1;
+            this.Ship2_1.Location = new System.Drawing.Point(672, 201);
+            this.Ship2_1.Name = "Ship2_1";
+            this.Ship2_1.Size = new System.Drawing.Size(30, 70);
+            this.Ship2_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_1.TabIndex = 32;
+            this.Ship2_1.TabStop = false;
+            this.Ship2_1.Tag = "2";
+            this.Ship2_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship2_1_MouseDown);
+            // 
+            // Ship3_2
+            // 
+            this.Ship3_2.Image = global::battle_ship.Properties.Resources.ship3_2;
+            this.Ship3_2.Location = new System.Drawing.Point(614, 201);
+            this.Ship3_2.Name = "Ship3_2";
+            this.Ship3_2.Size = new System.Drawing.Size(30, 100);
+            this.Ship3_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship3_2.TabIndex = 31;
+            this.Ship3_2.TabStop = false;
+            this.Ship3_2.Tag = "3";
+            this.Ship3_2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship3_2_MouseDown);
+            // 
+            // Ship3_1
+            // 
+            this.Ship3_1.Image = global::battle_ship.Properties.Resources.ship3_1;
+            this.Ship3_1.Location = new System.Drawing.Point(549, 201);
+            this.Ship3_1.Name = "Ship3_1";
+            this.Ship3_1.Size = new System.Drawing.Size(30, 100);
+            this.Ship3_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship3_1.TabIndex = 30;
+            this.Ship3_1.TabStop = false;
+            this.Ship3_1.Tag = "3";
+            this.Ship3_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship3_1_MouseDown);
+            // 
+            // Ship4_1
+            // 
+            this.Ship4_1.Image = global::battle_ship.Properties.Resources.ship4_1;
+            this.Ship4_1.Location = new System.Drawing.Point(549, 119);
+            this.Ship4_1.Name = "Ship4_1";
+            this.Ship4_1.Size = new System.Drawing.Size(138, 30);
+            this.Ship4_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.Ship4_1.TabIndex = 29;
+            this.Ship4_1.TabStop = false;
+            this.Ship4_1.Tag = "4";
+            this.Ship4_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship4_1_MouseDown);
             // 
             // button1
             // 
@@ -207,23 +296,80 @@
             this.button1.TabIndex = 28;
             this.button1.UseVisualStyleBackColor = false;
             // 
-            // Ship4_1
+            // pictureBox1
             // 
-            this.Ship4_1.Image = global::battle_ship.Properties.Resources.ship4_1;
-            this.Ship4_1.Location = new System.Drawing.Point(549, 119);
-            this.Ship4_1.Name = "Ship4_1";
-            this.Ship4_1.Size = new System.Drawing.Size(138, 30);
-            this.Ship4_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.Ship4_1.TabIndex = 29;
-            this.Ship4_1.TabStop = false;
-            this.Ship4_1.Tag = "4";
-            this.Ship4_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship4_1_MouseDown);
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox1.Location = new System.Drawing.Point(29, 119);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(450, 450);
+            this.pictureBox1.TabIndex = 14;
+            this.pictureBox1.TabStop = false;
+            this.pictureBox1.DragDrop += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragDrop);
+            this.pictureBox1.DragEnter += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragEnter);
+            this.pictureBox1.DragOver += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragOver);
+            this.pictureBox1.DragLeave += new System.EventHandler(this.pictureBox1_DragLeave);
+            this.pictureBox1.Paint += new System.Windows.Forms.PaintEventHandler(this.pictureBox1_Paint);
+            // 
+            // Ship1_2
+            // 
+            this.Ship1_2.Image = global::battle_ship.Properties.Resources.ship1_1;
+            this.Ship1_2.Location = new System.Drawing.Point(594, 325);
+            this.Ship1_2.Name = "Ship1_2";
+            this.Ship1_2.Size = new System.Drawing.Size(34, 34);
+            this.Ship1_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_2.TabIndex = 36;
+            this.Ship1_2.TabStop = false;
+            this.Ship1_2.Tag = "1";
+            this.Ship1_2.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship1_2_MouseDown);
+            // 
+            // Ship1_3
+            // 
+            this.Ship1_3.Image = global::battle_ship.Properties.Resources.ship1_1;
+            this.Ship1_3.Location = new System.Drawing.Point(653, 325);
+            this.Ship1_3.Name = "Ship1_3";
+            this.Ship1_3.Size = new System.Drawing.Size(34, 34);
+            this.Ship1_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_3.TabIndex = 37;
+            this.Ship1_3.TabStop = false;
+            this.Ship1_3.Tag = "1";
+            this.Ship1_3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship1_3_MouseDown);
+            // 
+            // Ship1_4
+            // 
+            this.Ship1_4.Image = global::battle_ship.Properties.Resources.ship1_1;
+            this.Ship1_4.Location = new System.Drawing.Point(718, 325);
+            this.Ship1_4.Name = "Ship1_4";
+            this.Ship1_4.Size = new System.Drawing.Size(34, 34);
+            this.Ship1_4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_4.TabIndex = 38;
+            this.Ship1_4.TabStop = false;
+            this.Ship1_4.Tag = "1";
+            this.Ship1_4.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship1_4_MouseDown);
+            // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(824, 635);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(172, 82);
+            this.button2.TabIndex = 39;
+            this.button2.Text = "В бой";
+            this.button2.UseVisualStyleBackColor = true;
             // 
             // arrangement_ship
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1008, 729);
+            this.Controls.Add(this.button2);
+            this.Controls.Add(this.Ship1_4);
+            this.Controls.Add(this.Ship1_3);
+            this.Controls.Add(this.Ship1_2);
+            this.Controls.Add(this.Ship1_1);
+            this.Controls.Add(this.Ship2_3);
+            this.Controls.Add(this.Ship2_2);
+            this.Controls.Add(this.Ship2_1);
+            this.Controls.Add(this.Ship3_2);
+            this.Controls.Add(this.Ship3_1);
             this.Controls.Add(this.Ship4_1);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label13);
@@ -245,8 +391,17 @@
             this.Name = "arrangement_ship";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "arrangement_ship";
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship2_1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship3_2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship3_1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship4_1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship1_4)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -270,5 +425,15 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.PictureBox Ship4_1;
+        private System.Windows.Forms.PictureBox Ship3_1;
+        private System.Windows.Forms.PictureBox Ship3_2;
+        private System.Windows.Forms.PictureBox Ship2_1;
+        private System.Windows.Forms.PictureBox Ship2_2;
+        private System.Windows.Forms.PictureBox Ship2_3;
+        private System.Windows.Forms.PictureBox Ship1_1;
+        private System.Windows.Forms.PictureBox Ship1_2;
+        private System.Windows.Forms.PictureBox Ship1_3;
+        private System.Windows.Forms.PictureBox Ship1_4;
+        private System.Windows.Forms.Button button2;
     }
 }

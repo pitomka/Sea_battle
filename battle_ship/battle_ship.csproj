@@ -84,6 +84,7 @@
     </Compile>
     <Compile Include="logic\drawing_grid.cs" />
     <Compile Include="logic\place_ship.cs" />
+    <Compile Include="logic\replace_ship.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="all form\arrangement_ship.resx">

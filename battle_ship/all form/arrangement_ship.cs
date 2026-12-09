@@ -14,6 +14,7 @@ namespace battle_ship.all_form
 {
     public partial class arrangement_ship : Form
     {
+        replace_ship replace = new replace_ship();
         public int[,] playerGrid = new int[12, 12];
         private int previewRow = -1;
         private int previewColumn = -1;
@@ -53,39 +54,6 @@ namespace battle_ship.all_form
             }
         }
 
-        private void Ship4_1_MouseDown(object sender, MouseEventArgs e)
-        {
-            if (e.Button == MouseButtons.Left)
-            {
-                PictureBox ship = sender as PictureBox;
-
-                if (ship.Parent == pictureBox1)
-                {
-                    int oldColumn = ship.Location.X / 35;
-                    int oldRow = ship.Location.Y / 35;
-                    int SizeCellShip = Convert.ToInt32(ship.Tag);
-                    bool isHorizontal = ship.Width >= ship.Height;
-
-                    place_ship place = new place_ship();
-                    place.RemoveShip(oldRow, oldColumn, SizeCellShip, playerGrid, isHorizontal);
-                }
-
-                DragDropEffects result = ship.DoDragDrop(ship, DragDropEffects.Move);
-
-                if (ship.Parent == pictureBox1 && result == DragDropEffects.None)
-                {
-                    int oldColumn = ship.Location.X / 35;
-                    int oldRow = ship.Location.Y / 35;
-                    int SizeCellShip = Convert.ToInt32(ship.Tag);
-                    bool isHorizontal = ship.Width >= ship.Height;
-
-                    place_ship place = new place_ship();
-                    place.PlaceShip(oldRow, oldColumn, SizeCellShip, playerGrid, isHorizontal);
-                }
-
-            }
-        }
-
         private void pictureBox1_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(typeof(PictureBox)))
@@ -118,6 +86,10 @@ namespace battle_ship.all_form
                 ship.Parent = pictureBox1;
                 ship.Location = new Point(column * 35, row * 35);
                 e.Effect = DragDropEffects.Move;
+            }
+            else
+            {
+                e.Effect = DragDropEffects.None;
             }
 
             previewRow = -1;
@@ -163,6 +135,54 @@ namespace battle_ship.all_form
             pictureBox1.Invalidate();
         }
 
+        private void Ship4_1_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
 
+        private void Ship3_1_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship3_2_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship2_1_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship2_2_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship2_3_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship1_1_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship1_2_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship1_3_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
+
+        private void Ship1_4_MouseDown(object sender, MouseEventArgs e)
+        {
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+        }
     }
 }

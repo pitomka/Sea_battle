@@ -35,9 +35,9 @@ namespace battle_ship.logic
 
             // Проверка полей вокруг
             int rMin = Math.Max(0, startRow - 1);
-            int rMax = Math.Min(9, isHorizontal ? startRow + 1 : startRow + length);
+            int rMax = Math.Min(SizeGrid - 1, isHorizontal ? startRow + 1 : startRow + length);
             int cMin = Math.Max(0, startColumn - 1);
-            int cMax = Math.Min(9, isHorizontal ? startColumn + length : startColumn + 1);
+            int cMax = Math.Min(SizeGrid - 1, isHorizontal ? startColumn + length : startColumn + 1);
 
             for (int r = rMin; r <= rMax; r++)
             {
