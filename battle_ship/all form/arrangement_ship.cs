@@ -14,8 +14,11 @@ namespace battle_ship.all_form
 {
     public partial class arrangement_ship : Form
     {
+        private Random rand = new Random();
         replace_ship replace = new replace_ship();
         public int[,] playerGrid = new int[12, 12];
+        private int SizeCell = 35;
+        private int GridSize = 12;
         private int previewRow = -1;
         private int previewColumn = -1;
         private int previewLength = 0;
@@ -47,9 +50,9 @@ namespace battle_ship.all_form
                 int column = previewHorizontal ? previewColumn + i : previewColumn;
 
                 // Сама подсветка
-                if (row >= 0 && row < 12 && column >= 0 && column < 12)
+                if (row >= 0 && row < GridSize && column >= 0 && column < GridSize)
                 {
-                    e.Graphics.FillRectangle(brush, column * 35, row * 35, 35, 35);
+                    e.Graphics.FillRectangle(brush, column * SizeCell, row * SizeCell, SizeCell, SizeCell);
                 }
             }
         }
@@ -76,15 +79,15 @@ namespace battle_ship.all_form
 
             Point clientPoint = pictureBox1.PointToClient(new Point(e.X, e.Y));
 
-            int column = clientPoint.X / 35; // 35 - рзамер клетки в пикселях
-            int row = clientPoint.Y / 35;
+            int column = clientPoint.X / SizeCell;
+            int row = clientPoint.Y / SizeCell;
 
-            if (place.CanPlaceShip(row, column, SizeCellShip, playerGrid, 12, isHorizontal))
+            if (place.CanPlaceShip(row, column, SizeCellShip, playerGrid, GridSize, isHorizontal))
             {
                 place.PlaceShip(row, column, SizeCellShip, playerGrid, isHorizontal);
 
                 ship.Parent = pictureBox1;
-                ship.Location = new Point(column * 35, row * 35);
+                ship.Location = new Point(column * SizeCell, row * SizeCell);
                 e.Effect = DragDropEffects.Move;
             }
             else
@@ -108,20 +111,20 @@ namespace battle_ship.all_form
             bool isHorizontal = ship.Width >= ship.Height;
 
             Point clientPoint = pictureBox1.PointToClient(new Point(e.X, e.Y));
-            int col = clientPoint.X / 35;
-            int row = clientPoint.Y / 35;
+            int column = clientPoint.X / SizeCell;
+            int row = clientPoint.Y / SizeCell;
 
 
-            if (row != previewRow || col != previewColumn)
+            if (row != previewRow || column != previewColumn)
             {
                 previewRow = row;
-                previewColumn = col;
+                previewColumn = column;
                 previewLength = SizeCellShip;
                 previewHorizontal = isHorizontal;
 
                 place_ship place = new place_ship();
 
-                previewCanPlace = place.CanPlaceShip(previewRow, previewColumn, previewLength, playerGrid, 12, previewHorizontal);
+                previewCanPlace = place.CanPlaceShip(previewRow, previewColumn, previewLength, playerGrid, GridSize, previewHorizontal);
 
                 pictureBox1.Invalidate();
             }
@@ -135,54 +138,100 @@ namespace battle_ship.all_form
             pictureBox1.Invalidate();
         }
 
+
+        // Инициализация перемещения кораблей
         private void Ship4_1_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship3_1_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship3_2_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship2_1_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship2_2_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship2_3_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship1_1_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship1_2_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship1_3_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
         }
 
         private void Ship1_4_MouseDown(object sender, MouseEventArgs e)
         {
-            replace.PlaceShip(sender, pictureBox1, e, playerGrid);
+            replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Array.Clear(playerGrid, 0, playerGrid.Length);
+
+
+            PictureBox[] ships = { Ship4_1, Ship3_1, Ship3_2, Ship2_1, Ship2_2, Ship2_3, Ship1_1, Ship1_2, Ship1_3, Ship1_4 };
+
+            place_ship place = new place_ship();
+
+            foreach (PictureBox ship in ships)
+            {
+                int length = Convert.ToInt32(ship.Tag);
+                bool placed = false;
+
+                while (!placed)
+                {
+
+                    bool isHorizontal = rand.Next(2) == 0;
+
+                    int row = isHorizontal ? rand.Next(0, GridSize) : rand.Next(0, GridSize - length + 1);
+                    int column = isHorizontal ? rand.Next(0, GridSize - length + 1) : rand.Next(0, GridSize);
+
+                    if (place.CanPlaceShip(row, column, length, playerGrid, GridSize, isHorizontal))
+                    {
+                        place.PlaceShip(row, column, length, playerGrid, isHorizontal);
+
+                        bool currentHorizontal = ship.Width >= ship.Height;
+                        if (currentHorizontal != isHorizontal)
+                        {
+                            int temp = ship.Width;
+                            ship.Width = ship.Height;
+                            ship.Height = temp;
+                            ship.Image?.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                        }
+
+                        ship.Parent = pictureBox1;
+                        ship.Location = new Point(column * SizeCell, row * SizeCell);
+
+                        placed = true;
+                    }
+                }
+            }
         }
     }
 }

@@ -9,7 +9,7 @@ namespace battle_ship.logic
 {
     public class replace_ship
     {
-        public void PlaceShip(object sender, PictureBox pictureBox1, MouseEventArgs e, int[,] playerGrid)
+        public void PlaceShip(object sender, PictureBox pictureBox1, MouseEventArgs e, int[,] playerGrid, int SizeCell)
         {
             if (e.Button == MouseButtons.Left)
             {
@@ -17,8 +17,8 @@ namespace battle_ship.logic
 
                 if (ship.Parent == pictureBox1)
                 {
-                    int oldColumn = ship.Location.X / 35;
-                    int oldRow = ship.Location.Y / 35;
+                    int oldColumn = ship.Location.X / SizeCell;
+                    int oldRow = ship.Location.Y / SizeCell;
                     int SizeCellShip = Convert.ToInt32(ship.Tag);
                     bool isHorizontal = ship.Width >= ship.Height;
 
@@ -30,8 +30,8 @@ namespace battle_ship.logic
 
                 if (ship.Parent == pictureBox1 && result == DragDropEffects.None)
                 {
-                    int oldColumn = ship.Location.X / 35;
-                    int oldRow = ship.Location.Y / 35;
+                    int oldColumn = ship.Location.X / SizeCell;
+                    int oldRow = ship.Location.Y / SizeCell;
                     int SizeCellShip = Convert.ToInt32(ship.Tag);
                     bool isHorizontal = ship.Width >= ship.Height;
 
