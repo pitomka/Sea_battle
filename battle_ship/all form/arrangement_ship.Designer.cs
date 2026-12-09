@@ -44,7 +44,9 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label13 = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
+            this.Ship4_1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship4_1)).BeginInit();
             this.SuspendLayout();
             // 
             // label12
@@ -175,6 +177,10 @@
             this.pictureBox1.Size = new System.Drawing.Size(450, 450);
             this.pictureBox1.TabIndex = 14;
             this.pictureBox1.TabStop = false;
+            this.pictureBox1.DragDrop += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragDrop);
+            this.pictureBox1.DragEnter += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragEnter);
+            this.pictureBox1.DragOver += new System.Windows.Forms.DragEventHandler(this.pictureBox1_DragOver);
+            this.pictureBox1.DragLeave += new System.EventHandler(this.pictureBox1_DragLeave);
             this.pictureBox1.Paint += new System.Windows.Forms.PaintEventHandler(this.pictureBox1_Paint);
             // 
             // label13
@@ -201,11 +207,24 @@
             this.button1.TabIndex = 28;
             this.button1.UseVisualStyleBackColor = false;
             // 
+            // Ship4_1
+            // 
+            this.Ship4_1.Image = global::battle_ship.Properties.Resources.ship4_1;
+            this.Ship4_1.Location = new System.Drawing.Point(549, 119);
+            this.Ship4_1.Name = "Ship4_1";
+            this.Ship4_1.Size = new System.Drawing.Size(138, 30);
+            this.Ship4_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.Ship4_1.TabIndex = 29;
+            this.Ship4_1.TabStop = false;
+            this.Ship4_1.Tag = "4";
+            this.Ship4_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship4_1_MouseDown);
+            // 
             // arrangement_ship
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1008, 729);
+            this.Controls.Add(this.Ship4_1);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label13);
             this.Controls.Add(this.label12);
@@ -227,6 +246,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "arrangement_ship";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Ship4_1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -249,5 +269,6 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.PictureBox Ship4_1;
     }
 }
