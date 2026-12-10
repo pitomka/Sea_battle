@@ -21,16 +21,37 @@ namespace battle_ship.logic
             _CellSize = cellsize;
         }
         
-        public void GridDrawing(Graphics graphics)
+        public void GridDrawing(Graphics graphics, int[,] grid)
         {
             for (int row = 0; row < _GridSize; row++)
             {
                 for (int column = 0; column < _GridSize; column++)
                 {
-                    Rectangle rectangle = new Rectangle(column * _CellSize, row * _CellSize, _CellSize, _CellSize); // x, y, width, height
+                    int x = column * _CellSize;
+                    int y = row * _CellSize;
+                    Rectangle rectangle = new Rectangle(x, y, _CellSize, _CellSize);
 
                     graphics.DrawRectangle(Pens.Gray, rectangle);
 
+                    if (grid != null)
+                    {
+                        if (grid[row, column] == 2)
+                        {
+                            using (SolidBrush brush = new SolidBrush(Color.FromArgb(60, Color.LightBlue)))
+                                graphics.FillRectangle(brush, x + 1, y + 1, _CellSize - 1, _CellSize - 1);
+
+                            int dotSize = 6;
+                            graphics.FillEllipse(Brushes.DarkSlateGray, x + (_CellSize - dotSize) / 2, y + (_CellSize - dotSize) / 2, dotSize, dotSize);
+                        }
+                        else if (grid[row, column] == 3)
+                        {
+                            using (Pen redPen = new Pen(Color.Red, 3))
+                            {
+                                graphics.DrawLine(redPen, x + 4, y + 4, x + _CellSize - 4, y + _CellSize - 4);
+                                graphics.DrawLine(redPen, x + _CellSize - 4, y + 4, x + 4, y + _CellSize - 4);
+                            }
+                        }
+                    }
                 }
             }
         }
