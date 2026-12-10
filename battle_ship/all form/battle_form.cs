@@ -16,6 +16,7 @@ namespace battle_ship.all_form
         ShootingShip shoot = new ShootingShip();
         public drawing_grid draw = new drawing_grid(12, 35);
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
+        private int[,] enemyGrid = new int[12, 12];
         private int[,] _playerGrid;
         public battle_form(PictureBox[] placedShips, int[,] playerGrid)
         {
@@ -26,7 +27,8 @@ namespace battle_ship.all_form
             copy_ship_to_form copy = new copy_ship_to_form();
             copy.CopyShip(placedShips, pictureBox1, 35);
 
-            
+            GenerateShip generateShip = new GenerateShip();
+            generateShip.Generate_to_standartFrom(pictureBox2, enemyGrid, enemyShipBoxes);
         }
 
         
@@ -45,16 +47,23 @@ namespace battle_ship.all_form
 
         private void pictureBox2_Paint(object sender, PaintEventArgs e)
         {
-            draw.GridDrawing(e.Graphics, _playerGrid);
+            draw.GridDrawing(e.Graphics, enemyGrid);
         }
 
         private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left) return;
+
             int column = e.X / 35;
             int row = e.Y / 35;
+            int gridSize = enemyGrid.GetLength(0);
 
-            shoot.ShootShip(_playerGrid, row, column);
+            if (row < 0 || row >= gridSize || column < 0 || column >= gridSize)
+            {
+                return;
+            }
+
+            shoot.ShootShip(enemyGrid, row, column);
 
             pictureBox2.Invalidate();
         }
