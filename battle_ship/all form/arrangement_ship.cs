@@ -195,9 +195,9 @@ namespace battle_ship.all_form
             Array.Clear(playerGrid, 0, playerGrid.Length);
 
 
-            PictureBox[] ships = { Ship4_1, Ship3_1, Ship3_2, Ship2_1, Ship2_2, Ship2_3, Ship1_1, Ship1_2, Ship1_3, Ship1_4 };
-
             place_ship place = new place_ship();
+
+            PictureBox[] ships = { Ship4_1, Ship3_1, Ship3_2, Ship2_1, Ship2_2, Ship2_3, Ship1_1, Ship1_2, Ship1_3, Ship1_4 };
 
             foreach (PictureBox ship in ships)
             {
@@ -232,6 +232,24 @@ namespace battle_ship.all_form
                     }
                 }
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            PictureBox[] ships = { Ship4_1, Ship3_1, Ship3_2, Ship2_1, Ship2_2, Ship2_3, Ship1_1, Ship1_2, Ship1_3, Ship1_4 };
+            foreach (PictureBox ship in ships)
+            {
+                if (ship.Parent != pictureBox1)
+                {
+                    MessageBox.Show("Расставьте все корабли перед началом боя", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+
+            battle_form battle = new battle_form();
+            this.Visible = false;
+            battle.ShowDialog();
+            this.Visible = true;
         }
     }
 }
