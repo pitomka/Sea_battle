@@ -82,7 +82,9 @@
     <Compile Include="all form\mode_select.Designer.cs">
       <DependentUpon>mode_select.cs</DependentUpon>
     </Compile>
+    <Compile Include="logic\Bot.cs" />
     <Compile Include="logic\copy_ship_to_form.cs" />
+    <Compile Include="logic\DrawHitPicture.cs" />
     <Compile Include="logic\drawing_grid.cs" />
     <Compile Include="logic\GenerateShip.cs" />
     <Compile Include="logic\HiddenShip.cs" />

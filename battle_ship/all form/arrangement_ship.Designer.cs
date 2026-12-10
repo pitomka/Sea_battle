@@ -281,6 +281,7 @@
             this.Ship4_1.TabIndex = 29;
             this.Ship4_1.TabStop = false;
             this.Ship4_1.Tag = "4";
+            this.Ship4_1.Paint += new System.Windows.Forms.PaintEventHandler(this.Ship4_1_Paint);
             this.Ship4_1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Ship4_1_MouseDown);
             // 
             // button1

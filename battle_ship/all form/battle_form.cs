@@ -63,6 +63,18 @@ namespace battle_ship.all_form
                 return;
             }
 
+
+            if (enemyGrid[row, column] == 2 || enemyGrid[row, column] == 3) return;
+
+            bool playerHit = shoot.ShootShip(enemyGrid, row, column);
+            pictureBox2.Invalidate();
+            
+            Bot bot = new Bot();
+            if (!playerHit)
+            {
+                bot.ShootBot(_playerGrid);
+                pictureBox1.Invalidate();
+            }
             shoot.ShootShip(enemyGrid, row, column);
 
             pictureBox2.Invalidate();

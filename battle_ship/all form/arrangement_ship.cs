@@ -16,6 +16,7 @@ namespace battle_ship.all_form
     {
         private Random rand = new Random();
         replace_ship replace = new replace_ship();
+        DrawHitPicture drawPicture = new DrawHitPicture();
         public int[,] playerGrid = new int[12, 12];
         private int SizeCell = 35;
         private int GridSize = 12;
@@ -309,6 +310,11 @@ namespace battle_ship.all_form
             this.Visible = false;
             battle.ShowDialog();
             this.Visible = true;
+        }
+
+        private void Ship4_1_Paint(object sender, PaintEventArgs e)
+        {
+            
         }
     }
 }
