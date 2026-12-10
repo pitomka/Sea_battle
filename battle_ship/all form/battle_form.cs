@@ -16,6 +16,7 @@ namespace battle_ship.all_form
         public ShootingShip shoot = new ShootingShip();
         public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(12, 35);
+        private bool gameOver = false;
         private int gridSize = 12;
         private int SizeCell = 35;
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
@@ -50,7 +51,10 @@ namespace battle_ship.all_form
 
         private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
         {
+            if (gameOver) return;
+
             if (e.Button != MouseButtons.Left) return;
+
 
             int column = e.X / 35;
             int row = e.Y / 35;
@@ -75,12 +79,32 @@ namespace battle_ship.all_form
             pictureBox2.Invalidate();
             render.ReRender(pictureBox2);
 
+            WinLose winlose = new WinLose();
+            if (winlose.FullDestroyed(enemyGrid))
+            {
+                gameOver = true;
+                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+                return;
+            }
+
             if (BotMove == 0)
             {
                 Bot bot = new Bot();
                 bot.ShootBot(_playerGrid);
                 pictureBox1.Invalidate();
                 render.ReRender(pictureBox1);
+            }
+
+            
+            if (winlose.FullDestroyed(_playerGrid))
+            {
+                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.Cancel;
+                this.Close();
             }
         }
     }

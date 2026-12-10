@@ -94,6 +94,7 @@
     <Compile Include="logic\replace_ship.cs" />
     <Compile Include="logic\rotate.cs" />
     <Compile Include="logic\ShootingShip.cs" />
+    <Compile Include="logic\WinLose.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="all form\arrangement_ship.resx">
