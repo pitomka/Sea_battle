@@ -211,8 +211,23 @@ namespace battle_ship.all_form
 
                     bool isHorizontal = rand.Next(2) == 0;
 
-                    int row = isHorizontal ? rand.Next(0, GridSize) : rand.Next(0, GridSize - length + 1);
-                    int column = isHorizontal ? rand.Next(0, GridSize - length + 1) : rand.Next(0, GridSize);
+                    int row = 0;
+                    if (isHorizontal)
+                    {
+                        row = rand.Next(0, GridSize);
+                    } else
+                    {
+                        row = rand.Next(0, GridSize - length + 1);
+                    }
+
+                    int column = 0;
+                    if(isHorizontal)
+                    {
+                        column = rand.Next(0, GridSize - length + 1);
+                    } else
+                    {
+                        column = rand.Next(0, GridSize);
+                    }
 
                     if (place.CanPlaceShip(row, column, length, playerGrid, GridSize, isHorizontal))
                     {
@@ -248,9 +263,9 @@ namespace battle_ship.all_form
                 }
             }
 
-            battle_form battle = new battle_form();
+            battle_form_extended battle_extended = new battle_form_extended(ships);
             this.Visible = false;
-            battle.ShowDialog();
+            battle_extended.ShowDialog();
             this.Visible = true;
         }
     }

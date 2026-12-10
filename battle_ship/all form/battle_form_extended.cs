@@ -14,11 +14,14 @@ namespace battle_ship.all_form
     public partial class battle_form_extended : Form
     {
 
-        public drawing_grid draw = new drawing_grid(17, 25);
+        public drawing_grid draw = new drawing_grid(17, 30);
 
-        public battle_form_extended()
+        public battle_form_extended(PictureBox[] placedShips)
         {
             InitializeComponent();
+
+            copy_ship_to_form copy = new copy_ship_to_form();
+            copy.CopyShip(placedShips, pictureBox1, 30);
         }
 
         private void pictureBox1_Paint_1(object sender, PaintEventArgs e)

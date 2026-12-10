@@ -13,15 +13,16 @@ namespace battle_ship.all_form
 {
     public partial class battle_form : Form
     {
-        public enum State_Ship
+        public drawing_grid draw = new drawing_grid(12, 35);
+        public battle_form(PictureBox[] placedShips)
         {
-            none,
-            ship,
-            miss,
-            hit
+            InitializeComponent();
+
+            copy_ship_to_form copy = new copy_ship_to_form();
+            copy.CopyShip(placedShips, pictureBox1, 35);
         }
 
-        public drawing_grid draw = new drawing_grid();
+        
 
         public battle_form()
         {
@@ -36,16 +37,6 @@ namespace battle_ship.all_form
         private void pictureBox2_Paint(object sender, PaintEventArgs e)
         {
             draw.GridDrawing(e.Graphics);
-        }
-
-        private void pictureBox1_MouseClick(object sender, MouseEventArgs e)
-        {
-            draw.Capture_outside(pictureBox1, e);
-        }
-
-        private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
-        {
-            draw.Capture_outside(pictureBox2, e);
         }
     }
 }

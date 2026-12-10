@@ -33,7 +33,7 @@ namespace battle_ship.all_form
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
         {
-            drawing_grid draw = new drawing_grid();
+            drawing_grid draw = new drawing_grid(12, 35);
             draw.GridDrawing(e.Graphics);
 
             if (previewRow < 0 || previewColumn < 0) return;
@@ -246,7 +246,7 @@ namespace battle_ship.all_form
                 }
             }
 
-            battle_form battle = new battle_form();
+            battle_form battle = new battle_form(ships);
             this.Visible = false;
             battle.ShowDialog();
             this.Visible = true;
