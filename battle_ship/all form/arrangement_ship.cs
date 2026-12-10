@@ -38,9 +38,7 @@ namespace battle_ship.all_form
 
             if (previewRow < 0 || previewColumn < 0) return;
 
-            Color highlightColor = previewCanPlace
-                ? Color.FromArgb(120, Color.LimeGreen)
-                : Color.FromArgb(120, Color.Red);
+            Color highlightColor = previewCanPlace ? Color.FromArgb(120, Color.LimeGreen) : Color.FromArgb(120, Color.Red);
 
             SolidBrush brush = new SolidBrush(highlightColor);
 
@@ -142,52 +140,113 @@ namespace battle_ship.all_form
         // Инициализация перемещения кораблей
         private void Ship4_1_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
+
         }
 
         private void Ship3_1_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship3_2_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship2_1_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship2_2_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship2_3_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship1_1_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship1_2_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship1_3_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void Ship1_4_MouseDown(object sender, MouseEventArgs e)
         {
+            PictureBox ship = sender as PictureBox;
             replace.PlaceShip(sender, pictureBox1, e, playerGrid, SizeCell);
+            if (e.Button == MouseButtons.Right)
+            {
+                rotate rotate = new rotate();
+                rotate.ShipRotate(ship, Convert.ToInt32(ship.Tag), SizeCell, playerGrid, pictureBox1);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
