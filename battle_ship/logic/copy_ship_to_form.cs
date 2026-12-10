@@ -11,7 +11,7 @@ namespace battle_ship.logic
 {
     public class copy_ship_to_form
     {
-        public void CopyShip(PictureBox[] ships, PictureBox pictureBox, int CellSize)
+        public void CopyShip(PictureBox[] ships, PictureBox pictureBox, int CellSize, int[,] playerGrid, int gridSize)
         {
             foreach (PictureBox Ship in ships)
             {
@@ -26,6 +26,15 @@ namespace battle_ship.logic
                     SizeMode = PictureBoxSizeMode.StretchImage,
                     BackColor = Color.Transparent,
                     Parent = pictureBox,
+                };
+
+                newShip.Paint += (s, e) =>
+                {
+                    var pb = (PictureBox)s;
+                    DrawHitPicture drawHit = new DrawHitPicture();
+                    drawHit.PictureHit(e.Graphics, playerGrid,
+                                       pb.Location.X, pb.Location.Y,
+                                       pb.Width, pb.Height, CellSize, gridSize);
                 };
             }
         }

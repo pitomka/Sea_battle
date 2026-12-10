@@ -88,7 +88,9 @@
     <Compile Include="logic\drawing_grid.cs" />
     <Compile Include="logic\GenerateShip.cs" />
     <Compile Include="logic\HiddenShip.cs" />
+    <Compile Include="logic\IsDestroyedShip.cs" />
     <Compile Include="logic\place_ship.cs" />
+    <Compile Include="logic\RenderShip.cs" />
     <Compile Include="logic\replace_ship.cs" />
     <Compile Include="logic\rotate.cs" />
     <Compile Include="logic\ShootingShip.cs" />

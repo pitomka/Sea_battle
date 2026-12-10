@@ -314,7 +314,6 @@ namespace battle_ship.all_form
 
         private void Ship4_1_Paint(object sender, PaintEventArgs e)
         {
-            
         }
     }
 }

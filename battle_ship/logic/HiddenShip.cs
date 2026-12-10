@@ -10,7 +10,7 @@ namespace battle_ship.logic
 {
     public class HiddenShip
     {
-        public void Hidden(int startRow, int startColumn, int length, bool isHorizontal, Image shipImage, int cellSize, PictureBox pictureBox, List<PictureBox> enemyShipBoxes)
+        public void Hidden(int startRow, int startColumn, int length, bool isHorizontal, Image shipImage, int cellSize, PictureBox pictureBox, List<PictureBox> enemyShipBoxes, int[,] enemyGrid, int gridSize)
         {
             Image img = (Image)shipImage.Clone();
             if (!isHorizontal)
@@ -28,6 +28,17 @@ namespace battle_ship.logic
                 Parent = pictureBox,
                 Visible = false
             };
+
+            enemyShip.Paint += (s, e) =>
+            {
+                var pb = (PictureBox)s;
+                DrawHitPicture drawHit = new DrawHitPicture();
+                drawHit.PictureHit(e.Graphics, enemyGrid,
+                                   pb.Location.X, pb.Location.Y,
+                                   pb.Width, pb.Height,
+                                   cellSize, gridSize);
+            };
+
 
             enemyShipBoxes.Add(enemyShip);
         }

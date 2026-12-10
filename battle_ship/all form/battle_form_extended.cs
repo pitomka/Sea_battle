@@ -15,6 +15,7 @@ namespace battle_ship.all_form
     {
 
         public drawing_grid draw = new drawing_grid(17, 30);
+        private int gridSize = 17;
         private int[,] playerGrid;
         
 
@@ -23,7 +24,7 @@ namespace battle_ship.all_form
             InitializeComponent();
 
             copy_ship_to_form copy = new copy_ship_to_form();
-            copy.CopyShip(placedShips, pictureBox1, 30);
+            copy.CopyShip(placedShips, pictureBox1, 30, playerGrid, gridSize);
         }
 
         private void pictureBox1_Paint_1(object sender, PaintEventArgs e)

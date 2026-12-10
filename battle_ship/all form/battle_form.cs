@@ -13,8 +13,11 @@ namespace battle_ship.all_form
 {
     public partial class battle_form : Form
     {
-        ShootingShip shoot = new ShootingShip();
+        public ShootingShip shoot = new ShootingShip();
+        public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(12, 35);
+        private int gridSize = 12;
+        private int SizeCell = 35;
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
         private int[,] enemyGrid = new int[12, 12];
         private int[,] _playerGrid;
@@ -25,19 +28,14 @@ namespace battle_ship.all_form
             _playerGrid = playerGrid;
 
             copy_ship_to_form copy = new copy_ship_to_form();
-            copy.CopyShip(placedShips, pictureBox1, 35);
+            copy.CopyShip(placedShips, pictureBox1, 35, playerGrid, gridSize);
 
             GenerateShip generateShip = new GenerateShip();
             generateShip.Generate_to_standartFrom(pictureBox2, enemyGrid, enemyShipBoxes);
         }
-
-        
-
         public battle_form()
         {
-            InitializeComponent();
-
-            HiddenShip hidden = new HiddenShip();
+            InitializeComponent();           
         }
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
@@ -58,26 +56,32 @@ namespace battle_ship.all_form
             int row = e.Y / 35;
             int gridSize = enemyGrid.GetLength(0);
 
-            if (row < 0 || row >= gridSize || column < 0 || column >= gridSize)
-            {
-                return;
-            }
-
-
+            if (row < 0 || row >= gridSize || column < 0 || column >= gridSize) return;
             if (enemyGrid[row, column] == 2 || enemyGrid[row, column] == 3) return;
 
-            bool playerHit = shoot.ShootShip(enemyGrid, row, column);
-            pictureBox2.Invalidate();
-            
-            Bot bot = new Bot();
-            if (!playerHit)
-            {
-                bot.ShootBot(_playerGrid);
-                pictureBox1.Invalidate();
-            }
+            int BotMove = enemyGrid[row, column];
             shoot.ShootShip(enemyGrid, row, column);
 
+            if (BotMove == 1)
+            {
+                if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes))
+                {
+                    destroyedBox.Visible = true;
+                    destroyedBox.Refresh();
+                }
+            }
+
+            RenderShip render = new RenderShip();
             pictureBox2.Invalidate();
+            render.ReRender(pictureBox2);
+
+            if (BotMove == 0)
+            {
+                Bot bot = new Bot();
+                bot.ShootBot(_playerGrid);
+                pictureBox1.Invalidate();
+                render.ReRender(pictureBox1);
+            }
         }
     }
 }

@@ -37,7 +37,7 @@ namespace battle_ship.logic
                     {
                         place.PlaceShip(row, col, ship.length, enemyGrid, isHorizontal);
 
-                        hidden.Hidden(row, col, ship.length, isHorizontal, ship.img, 35, pictureBox, boxes);
+                        hidden.Hidden(row, col, ship.length, isHorizontal, ship.img, 35, pictureBox, boxes, enemyGrid, 12);
                         placed = true;
                     }
                 }
