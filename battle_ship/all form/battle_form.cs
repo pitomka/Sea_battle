@@ -28,6 +28,9 @@ namespace battle_ship.all_form
         {
             InitializeComponent();
 
+            Music music = new Music();
+            music.Stop();
+
             _playerGrid = playerGrid;
 
             copy_ship_to_form copy = new copy_ship_to_form();
@@ -87,10 +90,7 @@ namespace battle_ship.all_form
                 gameOver = true;
                 MessageBox.Show("Вы победили! Флот противника уничтожен", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
-                Menu menu = new Menu();
-                this.Visible = false;
-                menu.ShowDialog();
-                this.Visible = true;
+                this.Close();
                 return;
             }
 

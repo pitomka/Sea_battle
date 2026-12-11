@@ -11,8 +11,8 @@ namespace battle_ship.logic
 {
     public class ShootingShip
     {
-        private static readonly SoundPlayer hitSound = new SoundPlayer("assets/HitShip.wav");
-        private static readonly SoundPlayer missSound = new SoundPlayer("assets/Burst.wav");
+        private static SoundPlayer hitSound = new SoundPlayer("assets/HitShip.wav");
+        private static SoundPlayer missSound = new SoundPlayer("assets/Burst.wav");
         public bool ShootShip(int[,] playerGrid, int row, int column)
         {
             SoundPlay sound = new SoundPlay();

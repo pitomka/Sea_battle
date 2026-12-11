@@ -29,6 +29,8 @@ namespace battle_ship.all_form
         {
             InitializeComponent();
             pictureBox1.AllowDrop = true;
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
@@ -38,8 +40,8 @@ namespace battle_ship.all_form
 
             if (previewRow < 0 || previewColumn < 0) return;
 
-            Color highlightColor = previewCanPlace
-                ? Color.FromArgb(120, Color.LimeGreen)
+            Color highlightColor = previewCanPlace 
+                ? Color.FromArgb(120, Color.LimeGreen) 
                 : Color.FromArgb(120, Color.Red);
 
             SolidBrush brush = new SolidBrush(highlightColor);
@@ -336,6 +338,9 @@ namespace battle_ship.all_form
             this.Visible = false;
             battle_extended.ShowDialog();
             this.Visible = true;
+
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
     }
 }

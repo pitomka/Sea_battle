@@ -18,6 +18,8 @@ namespace battle_ship
         public Settings_Form()
         {
             InitializeComponent();
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

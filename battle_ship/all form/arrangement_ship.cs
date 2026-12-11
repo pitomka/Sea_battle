@@ -31,6 +31,8 @@ namespace battle_ship.all_form
         {
             InitializeComponent();
             pictureBox1.AllowDrop = true;
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
@@ -313,6 +315,9 @@ namespace battle_ship.all_form
             this.Visible = false;
             battle.ShowDialog();
             this.Visible = true;
+
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
 
         private void Ship4_1_Paint(object sender, PaintEventArgs e)

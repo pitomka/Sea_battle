@@ -91,6 +91,7 @@
     <Compile Include="logic\GenerateShip.cs" />
     <Compile Include="logic\HiddenShip.cs" />
     <Compile Include="logic\IsDestroyedShip.cs" />
+    <Compile Include="logic\Music.cs" />
     <Compile Include="logic\place_ship.cs" />
     <Compile Include="logic\RenderShip.cs" />
     <Compile Include="logic\replace_ship.cs" />
@@ -156,6 +157,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="assets\Man.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\MusicFon.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="assets\Water_Burst.gif">

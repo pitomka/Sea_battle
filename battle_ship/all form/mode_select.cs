@@ -1,4 +1,5 @@
-﻿using System;
+﻿using battle_ship.logic;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,8 @@ namespace battle_ship.all_form
         public mode_select()
         {
             InitializeComponent();
+            Music music = new Music();
+            music.Play("assets/MusicFon.wav");
         }
 
         private void button1_Click(object sender, EventArgs e)
