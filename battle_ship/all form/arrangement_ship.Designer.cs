@@ -205,7 +205,7 @@
             this.Ship1_1.Location = new System.Drawing.Point(544, 325);
             this.Ship1_1.Name = "Ship1_1";
             this.Ship1_1.Size = new System.Drawing.Size(34, 34);
-            this.Ship1_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship1_1.TabIndex = 35;
             this.Ship1_1.TabStop = false;
             this.Ship1_1.Tag = "1";
@@ -217,7 +217,7 @@
             this.Ship2_3.Location = new System.Drawing.Point(672, 277);
             this.Ship2_3.Name = "Ship2_3";
             this.Ship2_3.Size = new System.Drawing.Size(80, 30);
-            this.Ship2_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship2_3.TabIndex = 34;
             this.Ship2_3.TabStop = false;
             this.Ship2_3.Tag = "2";
@@ -229,7 +229,7 @@
             this.Ship2_2.Location = new System.Drawing.Point(722, 201);
             this.Ship2_2.Name = "Ship2_2";
             this.Ship2_2.Size = new System.Drawing.Size(30, 70);
-            this.Ship2_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship2_2.TabIndex = 33;
             this.Ship2_2.TabStop = false;
             this.Ship2_2.Tag = "2";
@@ -241,7 +241,7 @@
             this.Ship2_1.Location = new System.Drawing.Point(672, 201);
             this.Ship2_1.Name = "Ship2_1";
             this.Ship2_1.Size = new System.Drawing.Size(30, 70);
-            this.Ship2_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship2_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship2_1.TabIndex = 32;
             this.Ship2_1.TabStop = false;
             this.Ship2_1.Tag = "2";
@@ -253,7 +253,7 @@
             this.Ship3_2.Location = new System.Drawing.Point(614, 201);
             this.Ship3_2.Name = "Ship3_2";
             this.Ship3_2.Size = new System.Drawing.Size(30, 100);
-            this.Ship3_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship3_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship3_2.TabIndex = 31;
             this.Ship3_2.TabStop = false;
             this.Ship3_2.Tag = "3";
@@ -265,7 +265,7 @@
             this.Ship3_1.Location = new System.Drawing.Point(549, 201);
             this.Ship3_1.Name = "Ship3_1";
             this.Ship3_1.Size = new System.Drawing.Size(30, 100);
-            this.Ship3_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship3_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship3_1.TabIndex = 30;
             this.Ship3_1.TabStop = false;
             this.Ship3_1.Tag = "3";
@@ -318,7 +318,7 @@
             this.Ship1_2.Location = new System.Drawing.Point(594, 325);
             this.Ship1_2.Name = "Ship1_2";
             this.Ship1_2.Size = new System.Drawing.Size(34, 34);
-            this.Ship1_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship1_2.TabIndex = 36;
             this.Ship1_2.TabStop = false;
             this.Ship1_2.Tag = "1";
@@ -330,7 +330,7 @@
             this.Ship1_3.Location = new System.Drawing.Point(653, 325);
             this.Ship1_3.Name = "Ship1_3";
             this.Ship1_3.Size = new System.Drawing.Size(34, 34);
-            this.Ship1_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship1_3.TabIndex = 37;
             this.Ship1_3.TabStop = false;
             this.Ship1_3.Tag = "1";
@@ -342,7 +342,7 @@
             this.Ship1_4.Location = new System.Drawing.Point(718, 325);
             this.Ship1_4.Name = "Ship1_4";
             this.Ship1_4.Size = new System.Drawing.Size(34, 34);
-            this.Ship1_4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.Ship1_4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship1_4.TabIndex = 38;
             this.Ship1_4.TabStop = false;
             this.Ship1_4.Tag = "1";

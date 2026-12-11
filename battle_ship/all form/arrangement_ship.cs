@@ -310,11 +310,6 @@ namespace battle_ship.all_form
             this.Visible = false;
             battle.ShowDialog();
             this.Visible = true;
-
-            if (battle.DialogResult == DialogResult.OK)
-                MessageBox.Show("Вы победили!");
-            else if (battle.DialogResult == DialogResult.Cancel)
-                MessageBox.Show("Вы проиграли!");
         }
 
         private void Ship4_1_Paint(object sender, PaintEventArgs e)

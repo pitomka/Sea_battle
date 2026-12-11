@@ -13,28 +13,97 @@ namespace battle_ship.all_form
 {
     public partial class battle_form_extended : Form
     {
-
+        public ShootingShip shoot = new ShootingShip();
+        public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(17, 30);
+        private bool gameOver = false;
         private int gridSize = 17;
-        private int[,] playerGrid;
-        
+        private int SizeCell = 30;
+        private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
+        private int[,] enemyGrid = new int[17, 17];
+        private int[,] _playerGrid;
 
-        public battle_form_extended(PictureBox[] placedShips)
+
+        public battle_form_extended(PictureBox[] placedShips, int[,] playerGrid)
         {
             InitializeComponent();
 
+            _playerGrid = playerGrid;
+
             copy_ship_to_form copy = new copy_ship_to_form();
-            copy.CopyShip(placedShips, pictureBox1, 30, playerGrid, gridSize);
+            copy.CopyShip(placedShips, pictureBox1, SizeCell, _playerGrid, gridSize);
+
+            GenerateShip generateShip = new GenerateShip();
+            generateShip.Generate_to_extendedForm(pictureBox2, enemyGrid, enemyShipBoxes);
         }
 
         private void pictureBox1_Paint_1(object sender, PaintEventArgs e)
         {
-            draw.GridDrawing(e.Graphics, playerGrid);
+            draw.GridDrawing(e.Graphics, _playerGrid);
         }
 
         private void pictureBox2_Paint(object sender, PaintEventArgs e)
         {
-            draw.GridDrawing(e.Graphics, playerGrid);
+            draw.GridDrawing(e.Graphics, enemyGrid);
+        }
+
+        private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (gameOver) return;
+
+            if (e.Button != MouseButtons.Left) return;
+
+
+            int column = e.X / SizeCell;
+            int row = e.Y / SizeCell;
+            int gridSize = enemyGrid.GetLength(0);
+
+            if (row < 0 || row >= gridSize || column < 0 || column >= gridSize) return;
+            if (enemyGrid[row, column] == 2 || enemyGrid[row, column] == 3) return;
+
+            int BotMove = enemyGrid[row, column];
+            shoot.ShootShip(enemyGrid, row, column);
+
+            if (BotMove == 1)
+            {
+                if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes))
+                {
+                    destroyedBox.Visible = true;
+                    destroyedBox.Refresh();
+                }
+            }
+
+            RenderShip render = new RenderShip();
+            pictureBox2.Invalidate();
+            render.ReRender(pictureBox2);
+
+            WinLose winlose = new WinLose();
+            if (winlose.FullDestroyed(enemyGrid))
+            {
+                gameOver = true;
+                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+                return;
+            }
+
+            if (BotMove == 0)
+            {
+                Bot bot = new Bot();
+                bot.ShootBot(_playerGrid);
+                pictureBox1.Invalidate();
+                render.ReRender(pictureBox1);
+            }
+
+
+            if (winlose.FullDestroyed(_playerGrid))
+            {
+                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.Cancel;
+                this.Close();
+            }
         }
     }
 }

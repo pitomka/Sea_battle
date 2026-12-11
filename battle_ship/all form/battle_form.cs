@@ -56,8 +56,8 @@ namespace battle_ship.all_form
             if (e.Button != MouseButtons.Left) return;
 
 
-            int column = e.X / 35;
-            int row = e.Y / 35;
+            int column = e.X / SizeCell;
+            int row = e.Y / SizeCell;
             int gridSize = enemyGrid.GetLength(0);
 
             if (row < 0 || row >= gridSize || column < 0 || column >= gridSize) return;
@@ -83,8 +83,7 @@ namespace battle_ship.all_form
             if (winlose.FullDestroyed(enemyGrid))
             {
                 gameOver = true;
-                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
                 this.Close();
                 return;
@@ -101,8 +100,7 @@ namespace battle_ship.all_form
             
             if (winlose.FullDestroyed(_playerGrid))
             {
-                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.Cancel;
                 this.Close();
             }
