@@ -25,5 +25,13 @@ namespace battle_ship
             select.ShowDialog();
             this.Visible = true;
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Settings_Form settings = new Settings_Form();
+            this.Visible = false;
+            settings.ShowDialog();
+            this.Visible = true;
+        }
     }
 }

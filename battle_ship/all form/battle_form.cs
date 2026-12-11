@@ -13,6 +13,7 @@ namespace battle_ship.all_form
 {
     public partial class battle_form : Form
     {
+        public Bot bot = new Bot();
         public ShootingShip shoot = new ShootingShip();
         public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(12, 35);
@@ -91,7 +92,6 @@ namespace battle_ship.all_form
 
             if (BotMove == 0)
             {
-                Bot bot = new Bot();
                 bot.ShootBot(_playerGrid);
                 pictureBox1.Invalidate();
                 render.ReRender(pictureBox1);

@@ -83,6 +83,7 @@
       <DependentUpon>mode_select.cs</DependentUpon>
     </Compile>
     <Compile Include="logic\Bot.cs" />
+    <Compile Include="logic\CheckedChange.cs" />
     <Compile Include="logic\copy_ship_to_form.cs" />
     <Compile Include="logic\DrawHitPicture.cs" />
     <Compile Include="logic\drawing_grid.cs" />
@@ -93,10 +94,17 @@
     <Compile Include="logic\RenderShip.cs" />
     <Compile Include="logic\replace_ship.cs" />
     <Compile Include="logic\rotate.cs" />
+    <Compile Include="logic\Setting.cs" />
     <Compile Include="logic\ShootingShip.cs" />
     <Compile Include="logic\WinLose.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="all form\Settings_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\Settings_Form.Designer.cs">
+      <DependentUpon>Settings_Form.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="all form\arrangement_ship.resx">
       <DependentUpon>arrangement_ship.cs</DependentUpon>
     </EmbeddedResource>
@@ -125,6 +133,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="all form\Settings_Form.resx">
+      <DependentUpon>Settings_Form.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

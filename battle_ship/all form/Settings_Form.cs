@@ -1,0 +1,45 @@
+﻿using battle_ship.logic;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static battle_ship.logic.Setting;
+
+namespace battle_ship
+{
+    public partial class Settings_Form : Form
+    {
+        CheckedChange change = new CheckedChange();
+        public Settings_Form()
+        {
+            InitializeComponent();
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            change.Checked_CheckBox(sender, e, checkBoxEasy, checkBoxMedium, checkBoxHard);
+        }
+
+        private void checkBox2_CheckedChanged(object sender, EventArgs e)
+        {
+            change.Checked_CheckBox(sender, e, checkBoxEasy, checkBoxMedium, checkBoxHard);
+        }
+
+        private void checkBox3_CheckedChanged(object sender, EventArgs e)
+        {
+            change.Checked_CheckBox(sender, e, checkBoxEasy, checkBoxMedium, checkBoxHard);
+        }
+
+        private void Settings_Form_Load(object sender, EventArgs e)
+        {
+            checkBoxEasy.Checked = GameSettings.CurrentDifficulty == Difficulty.Easy;
+            checkBoxMedium.Checked = GameSettings.CurrentDifficulty == Difficulty.Medium;
+            checkBoxHard.Checked = GameSettings.CurrentDifficulty == Difficulty.Hard;
+        }
+    }
+}

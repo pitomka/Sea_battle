@@ -4,38 +4,192 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static battle_ship.logic.Setting;
 
 namespace battle_ship.logic
 {
     public class Bot
     {
+        private static readonly Random random = new Random();
+        private readonly ShootingShip shoot = new ShootingShip();
         public void ShootBot(int[,] playerGrid)
         {
-            Random random = new Random();
-            int gridSize = playerGrid.GetLength(0);
-            bool hit = true;
+            switch (GameSettings.CurrentDifficulty)
+            {
+                case Difficulty.Easy:
+                    BotEasy(playerGrid);
+                    break;
+                case Difficulty.Medium:
+                    BotMedium(playerGrid);
+                    break;
+                case Difficulty.Hard:
+                    BotHard(playerGrid);
+                    break;
+            }
+        }
 
+        public void BotEasy(int[,] playerGrid)
+        {
+            bool hit = true;
             while (hit)
             {
-                List<Point> availableCells = new List<Point>();
-                for (int r = 0; r < gridSize; r++)
+                var available = GetAvailableCells(playerGrid);
+                if (available.Count == 0) break;
+
+                Point target = available[random.Next(available.Count)];
+                hit = shoot.ShootShip(playerGrid, target.Y, target.X);
+            }
+        }
+
+        public void BotMedium(int[,] playerGrid)
+        {
+            bool hit = true;
+            while (hit)
+            {
+                Point? finishTarget = GetTargetToFinishShip(playerGrid);
+
+                Point target;
+                if (finishTarget.HasValue)
                 {
-                    for (int c = 0; c < gridSize; c++)
+                    target = finishTarget.Value;
+                }
+                else
+                {
+                    var available = GetAvailableCells(playerGrid);
+                    if (available.Count == 0) break;
+                    target = available[random.Next(available.Count)];
+                }
+
+                hit = shoot.ShootShip(playerGrid, target.Y, target.X);
+            }
+        }
+
+        private void BotHard(int[,] playerGrid)
+        {
+            bool hit = true;
+            while (hit)
+            {
+                Point? finishTarget = GetTargetToFinishShip(playerGrid);
+                Point target;
+
+                if (finishTarget.HasValue)
+                {
+                    target = finishTarget.Value;
+                }
+                else
+                {
+                    var available = GetAvailableCells(playerGrid);
+                    if (available.Count == 0) break;
+
+                    var shipCells = GetRemainingShipCells(playerGrid);
+                    if (shipCells.Count > 0 && random.Next(100) < 25)
                     {
-                        if (playerGrid[r, c] == 0 || playerGrid[r, c] == 1)
-                        {
-                            availableCells.Add(new Point(c, r));
-                        }
+                        target = shipCells[random.Next(shipCells.Count)];
+                    }
+                    else
+                    {
+                        var checkerCells = GetCheckerboardCells(available);
+                        var pool = checkerCells.Count > 0 ? checkerCells : available;
+                        target = pool[random.Next(pool.Count)];
                     }
                 }
 
-                if (availableCells.Count == 0) break;
-
-                Point target = availableCells[random.Next(availableCells.Count)];
-
-                ShootingShip shoot = new ShootingShip();
                 hit = shoot.ShootShip(playerGrid, target.Y, target.X);
             }
+
+        }
+
+        private Point? GetTargetToFinishShip(int[,] grid)
+        {
+            int size = grid.GetLength(0);
+            List<Point> damagedCells = new List<Point>();
+
+            for (int r = 0; r < size; r++)
+            {
+                for (int c = 0; c < size; c++)
+                {
+                    if (grid[r, c] == 3)
+                    {
+                        damagedCells.Add(new Point(c, r));
+                    }
+                }
+            }
+
+            if (damagedCells.Count == 0) return null;
+
+            int[] dRow = { -1, 1, 0, 0 };
+            int[] dCol = { 0, 0, -1, 1 };
+
+            foreach (var cell in damagedCells)
+            {
+                bool hasHorizontalNeighbor =
+                    (cell.X > 0 && grid[cell.Y, cell.X - 1] == 3) ||
+                    (cell.X < size - 1 && grid[cell.Y, cell.X + 1] == 3);
+
+                if (hasHorizontalNeighbor)
+                {
+                    if (cell.X > 0 && IsUnshot(grid[cell.Y, cell.X - 1])) return new Point(cell.X - 1, cell.Y);
+                    if (cell.X < size - 1 && IsUnshot(grid[cell.Y, cell.X + 1])) return new Point(cell.X + 1, cell.Y);
+                }
+
+                bool hasVerticalNeighbor = (cell.Y > 0 && grid[cell.Y - 1, cell.X] == 3) || (cell.Y < size - 1 && grid[cell.Y + 1, cell.X] == 3);
+
+                if (hasVerticalNeighbor)
+                {
+                    if (cell.Y > 0 && IsUnshot(grid[cell.Y - 1, cell.X])) return new Point(cell.X, cell.Y - 1);
+                    if (cell.Y < size - 1 && IsUnshot(grid[cell.Y + 1, cell.X])) return new Point(cell.X, cell.Y + 1);
+                }
+            }
+
+            foreach (var cell in damagedCells)
+            {
+                List<Point> neighbors = new List<Point>();
+                for (int i = 0; i < 4; i++)
+                {
+                    int nr = cell.Y + dRow[i];
+                    int nc = cell.X + dCol[i];
+                    if (nr >= 0 && nr < size && nc >= 0 && nc < size && IsUnshot(grid[nr, nc]))
+                    {
+                        neighbors.Add(new Point(nc, nr));
+                    }
+                }
+                if (neighbors.Count > 0)
+                {
+                    return neighbors[random.Next(neighbors.Count)];
+                }
+            }
+
+            return null;
+        }
+
+        private bool IsUnshot(int cellValue) => cellValue == 0 || cellValue == 1;
+
+        private List<Point> GetAvailableCells(int[,] grid)
+        {
+            int size = grid.GetLength(0);
+            List<Point> list = new List<Point>();
+            for (int r = 0; r < size; r++)
+                for (int c = 0; c < size; c++)
+                    if (IsUnshot(grid[r, c])) list.Add(new Point(c, r));
+            return list;
+        }
+
+        private List<Point> GetRemainingShipCells(int[,] grid)
+        {
+            int size = grid.GetLength(0);
+            List<Point> list = new List<Point>();
+            for (int r = 0; r < size; r++)
+                for (int c = 0; c < size; c++)
+                    if (grid[r, c] == 1) list.Add(new Point(c, r));
+            return list;
+        }
+
+        private List<Point> GetCheckerboardCells(List<Point> available)
+        {
+            List<Point> checker = new List<Point>();
+            foreach (var p in available)
+                if ((p.X + p.Y) % 2 == 0) checker.Add(p);
+            return checker;
         }
     }
 }
