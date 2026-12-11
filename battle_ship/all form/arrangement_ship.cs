@@ -312,9 +312,8 @@ namespace battle_ship.all_form
             }
 
             battle_form battle = new battle_form(ships, playerGrid);
-            this.Visible = false;
+            this.Close();
             battle.ShowDialog();
-            this.Visible = true;
 
             Music music = new Music();
             music.Play("assets/MusicFon.wav");

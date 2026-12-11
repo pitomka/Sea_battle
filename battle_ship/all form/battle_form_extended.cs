@@ -85,12 +85,9 @@ namespace battle_ship.all_form
             WinLose winlose = new WinLose();
             if (winlose.FullDestroyed(enemyGrid))
             {
-                gameOver = true;
-                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.DialogResult = DialogResult.OK;
+                Win_Form win = new Win_Form();
+                win.ShowDialog();
                 this.Close();
-                return;
             }
 
             if (BotMove == 0)
@@ -121,14 +118,9 @@ namespace battle_ship.all_form
 
             if (winlose.FullDestroyed(_playerGrid))
             {
-                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение",
-                                MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.DialogResult = DialogResult.Cancel;
-                Menu menu = new Menu();
-                this.Visible = false;
-                menu.ShowDialog();
-                this.Visible = true;
-                return;
+                Lose_Form lose = new Lose_Form();
+                lose.ShowDialog();
+                this.Close();
             }
         }
     }
