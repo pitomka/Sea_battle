@@ -123,7 +123,7 @@ namespace battle_ship.all_form
 
             if (winlose.FullDestroyed(_playerGrid))
             {
-                MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Вы проиграли! Ваш флот уничтожен", "Поражение", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.Cancel;
                 Menu menu = new Menu();
                 this.Visible = false;

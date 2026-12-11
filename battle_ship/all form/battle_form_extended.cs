@@ -121,7 +121,11 @@ namespace battle_ship.all_form
                 MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.Cancel;
-                this.Close();
+                Menu menu = new Menu();
+                this.Visible = false;
+                menu.ShowDialog();
+                this.Visible = true;
+                return;
             }
         }
     }
