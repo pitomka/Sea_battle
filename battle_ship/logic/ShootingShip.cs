@@ -4,13 +4,18 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Media;
+using System.Windows.Forms;
 
 namespace battle_ship.logic
 {
     public class ShootingShip
     {
+        private static readonly SoundPlayer hitSound = new SoundPlayer("assets/HitShip.wav");
+        private static readonly SoundPlayer missSound = new SoundPlayer("assets/Burst.wav");
         public bool ShootShip(int[,] playerGrid, int row, int column)
         {
+            SoundPlay sound = new SoundPlay();
             int gridSize = playerGrid.GetLength(0);
 
             if (playerGrid[row, column] == 2 || playerGrid[row, column] == 3)
@@ -22,11 +27,13 @@ namespace battle_ship.logic
             if (playerGrid[row, column] == 0)
             {
                 playerGrid[row, column] = 2;
+                sound.PlaySound(missSound);
                 return false;
             }
 
             // Попал
             playerGrid[row, column] = 3;
+            sound.PlaySound(hitSound);
 
             List<Point> shipCells = new List<Point>();
             Queue<Point> queue = new Queue<Point>();

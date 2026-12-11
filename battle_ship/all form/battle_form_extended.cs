@@ -17,6 +17,7 @@ namespace battle_ship.all_form
         public ShootingShip shoot = new ShootingShip();
         public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(17, 30);
+        private bool isBotTurn = false;
         private bool gameOver = false;
         private int gridSize = 17;
         private int SizeCell = 30;
@@ -48,7 +49,7 @@ namespace battle_ship.all_form
             draw.GridDrawing(e.Graphics, enemyGrid);
         }
 
-        private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
+        private async void pictureBox2_MouseClick(object sender, MouseEventArgs e)
         {
             if (gameOver) return;
 
@@ -91,9 +92,27 @@ namespace battle_ship.all_form
 
             if (BotMove == 0)
             {
-                bot.ShootBot(_playerGrid);
-                pictureBox1.Invalidate();
-                render.ReRender(pictureBox1);
+                isBotTurn = true;
+                pictureBox2.Enabled = false;
+
+                try
+                {
+                    await bot.ShootBot(_playerGrid, () =>
+                    {
+                        if (this.IsDisposed || pictureBox1.IsDisposed) return;
+
+                        pictureBox1.Invalidate();
+                        render.ReRender(pictureBox1);
+                    }, 1000);
+                }
+                finally
+                {
+                    if (!this.IsDisposed && !pictureBox2.IsDisposed)
+                    {
+                        pictureBox2.Enabled = true;
+                        isBotTurn = false;
+                    }
+                }
             }
 
 

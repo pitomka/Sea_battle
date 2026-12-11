@@ -12,6 +12,7 @@ namespace battle_ship.logic
     {
         private static readonly Random random = new Random();
         private readonly ShootingShip shoot = new ShootingShip();
+
         public void ShootBot(int[,] playerGrid)
         {
             switch (GameSettings.CurrentDifficulty)
@@ -28,75 +29,89 @@ namespace battle_ship.logic
             }
         }
 
-        public void BotEasy(int[,] playerGrid)
+        public async Task ShootBot(int[,] playerGrid, Action onShotMade, int delayMs = 1000)
         {
             bool hit = true;
-            while (hit)
-            {
-                var available = GetAvailableCells(playerGrid);
-                if (available.Count == 0) break;
 
-                Point target = available[random.Next(available.Count)];
-                hit = shoot.ShootShip(playerGrid, target.Y, target.X);
+            while (hit && HasRemainingShips(playerGrid))
+            {
+                await Task.Delay(delayMs);
+
+                Point? target = null;
+
+                switch (GameSettings.CurrentDifficulty)
+                {
+                    case Difficulty.Easy:
+                        target = BotEasy(playerGrid);
+                        break;
+                    case Difficulty.Medium:
+                        target = BotMedium(playerGrid);
+                        break;
+                    case Difficulty.Hard:
+                        target = BotHard(playerGrid);
+                        break;
+                }
+
+                if (!target.HasValue) break;
+
+                hit = shoot.ShootShip(playerGrid, target.Value.Y, target.Value.X);
+
+                onShotMade.Invoke();
             }
         }
 
-        public void BotMedium(int[,] playerGrid)
+        private bool HasRemainingShips(int[,] grid)
         {
-            bool hit = true;
-            while (hit)
+            int size = grid.GetLength(0);
+            for (int r = 0; r < size; r++)
             {
-                Point? finishTarget = GetTargetToFinishShip(playerGrid);
-
-                Point target;
-                if (finishTarget.HasValue)
+                for (int c = 0; c < size; c++)
                 {
-                    target = finishTarget.Value;
+                    if (grid[r, c] == 1) return true;
                 }
-                else
-                {
-                    var available = GetAvailableCells(playerGrid);
-                    if (available.Count == 0) break;
-                    target = available[random.Next(available.Count)];
-                }
-
-                hit = shoot.ShootShip(playerGrid, target.Y, target.X);
             }
+            return false;
         }
 
-        private void BotHard(int[,] playerGrid)
+        private Point? BotEasy(int[,] playerGrid)
         {
-            bool hit = true;
-            while (hit)
+            var available = GetAvailableCells(playerGrid);
+            if (available.Count == 0) return null;
+
+            return available[random.Next(available.Count)];
+        }
+
+        private Point? BotMedium(int[,] playerGrid)
+        {
+            Point? finishTarget = GetTargetToFinishShip(playerGrid);
+            if (finishTarget.HasValue)
             {
-                Point? finishTarget = GetTargetToFinishShip(playerGrid);
-                Point target;
-
-                if (finishTarget.HasValue)
-                {
-                    target = finishTarget.Value;
-                }
-                else
-                {
-                    var available = GetAvailableCells(playerGrid);
-                    if (available.Count == 0) break;
-
-                    var shipCells = GetRemainingShipCells(playerGrid);
-                    if (shipCells.Count > 0 && random.Next(100) < 25)
-                    {
-                        target = shipCells[random.Next(shipCells.Count)];
-                    }
-                    else
-                    {
-                        var checkerCells = GetCheckerboardCells(available);
-                        var pool = checkerCells.Count > 0 ? checkerCells : available;
-                        target = pool[random.Next(pool.Count)];
-                    }
-                }
-
-                hit = shoot.ShootShip(playerGrid, target.Y, target.X);
+                return finishTarget.Value;
             }
 
+            return BotEasy(playerGrid);
+        }
+
+        private Point? BotHard(int[,] playerGrid)
+        {
+            Point? finishTarget = GetTargetToFinishShip(playerGrid);
+            if (finishTarget.HasValue)
+            {
+                return finishTarget.Value;
+            }
+
+            var available = GetAvailableCells(playerGrid);
+            if (available.Count == 0) return null;
+
+            var shipCells = GetRemainingShipCells(playerGrid);
+            if (shipCells.Count > 0 && random.Next(100) < 25)
+            {
+                return shipCells[random.Next(shipCells.Count)];
+            }
+
+            var checkerCells = GetCheckerboardCells(available);
+            var pool = checkerCells.Count > 0 ? checkerCells : available;
+            return pool[random.Next(pool.Count)];
         }
 
         private Point? GetTargetToFinishShip(int[,] grid)

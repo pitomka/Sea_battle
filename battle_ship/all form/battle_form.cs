@@ -17,6 +17,7 @@ namespace battle_ship.all_form
         public ShootingShip shoot = new ShootingShip();
         public IsDestroyedShip destroyed = new IsDestroyedShip();
         public drawing_grid draw = new drawing_grid(12, 35);
+        private bool isBotTurn = false;
         private bool gameOver = false;
         private int gridSize = 12;
         private int SizeCell = 35;
@@ -50,7 +51,7 @@ namespace battle_ship.all_form
             draw.GridDrawing(e.Graphics, enemyGrid);
         }
 
-        private void pictureBox2_MouseClick(object sender, MouseEventArgs e)
+        private async void pictureBox2_MouseClick(object sender, MouseEventArgs e)
         {
             if (gameOver) return;
 
@@ -86,23 +87,49 @@ namespace battle_ship.all_form
                 gameOver = true;
                 MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
-                this.Close();
+                Menu menu = new Menu();
+                this.Visible = false;
+                menu.ShowDialog();
+                this.Visible = true;
                 return;
             }
 
             if (BotMove == 0)
             {
-                bot.ShootBot(_playerGrid);
-                pictureBox1.Invalidate();
-                render.ReRender(pictureBox1);
+                isBotTurn = true;
+                pictureBox2.Enabled = false;
+
+                try
+                {
+                    await bot.ShootBot(_playerGrid, () =>
+                    {
+                        if (this.IsDisposed || pictureBox1.IsDisposed) return;
+
+                        pictureBox1.Invalidate();
+                        render.ReRender(pictureBox1);
+                    }, 1000);
+                }
+                finally
+                {
+                    if (!this.IsDisposed && !pictureBox2.IsDisposed)
+                    {
+                        pictureBox2.Enabled = true;
+                        isBotTurn = false;
+                    }
+                }
             }
 
-            
+            if (this.IsDisposed || pictureBox1.IsDisposed) return;
+
             if (winlose.FullDestroyed(_playerGrid))
             {
                 MessageBox.Show("Вы проиграли! Ваш флот уничтожен.", "Поражение", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.Cancel;
-                this.Close();
+                Menu menu = new Menu();
+                this.Visible = false;
+                menu.ShowDialog();
+                this.Visible = true;
+                return;
             }
         }
     }
