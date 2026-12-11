@@ -17,6 +17,7 @@ namespace battle_ship.all_form
         private Random rand = new Random();
         replace_ship replace = new replace_ship();
         DrawHitPicture drawPicture = new DrawHitPicture();
+        CentralizedImage center = new CentralizedImage();
         public int[,] playerGrid = new int[12, 12];
         private int SizeCell = 35;
         private int GridSize = 12;
@@ -85,8 +86,9 @@ namespace battle_ship.all_form
             {
                 place.PlaceShip(row, column, SizeCellShip, playerGrid, isHorizontal);
 
+                int shipLength = Convert.ToInt32(ship.Tag);
                 ship.Parent = pictureBox1;
-                ship.Location = new Point(column * SizeCell, row * SizeCell);
+                center.CenterImage(ship, column, row, shipLength, isHorizontal, SizeCell);
                 e.Effect = DragDropEffects.Move;
             }
             else
@@ -285,8 +287,9 @@ namespace battle_ship.all_form
                             ship.Image?.RotateFlip(RotateFlipType.Rotate90FlipNone);
                         }
 
+                        int shipLength = Convert.ToInt32(ship.Tag);
                         ship.Parent = pictureBox1;
-                        ship.Location = new Point(column * SizeCell, row * SizeCell);
+                        center.CenterImage(ship, column, row, shipLength, isHorizontal, SizeCell);
 
                         placed = true;
                     }

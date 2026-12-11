@@ -21,26 +21,27 @@ namespace battle_ship.logic
             {
                 int col = ship.Location.X / cellSize;
                 int row = ship.Location.Y / cellSize;
+                int size = grid.GetLength(0);
 
                 for (int i = 0; i < SizeShip; i++)
                 {
-                    if (wasHorizontal) grid[row, col + i] = 0;
-                    else grid[row + i, col] = 0;
+                    int r = wasHorizontal ? row : row + i;
+                    int c = wasHorizontal ? col + i : col;
+
+                    if (r >= 0 && r < size && c >= 0 && c < size)
+                        grid[r, c] = 0;
                 }
 
                 place_ship place = new place_ship();
-                if (!place.CanPlaceShip(row, col, SizeShip, grid, 35, willBeHorizontal))
+                if (!place.CanPlaceShip(row, col, SizeShip, grid, size, willBeHorizontal))
                 {
                     for (int i = 0; i < SizeShip; i++)
                     {
-                        if (wasHorizontal)
-                        { 
-                            grid[row, col + i] = 1;
-                        } 
-                        else
-                        {
-                            grid[row + i, col] = 1;
-                        }
+                        int r = wasHorizontal ? row : row + i;
+                        int c = wasHorizontal ? col + i : col;
+
+                        if (r >= 0 && r < size && c >= 0 && c < size)
+                            grid[r, c] = 1;
                     }
                     return;
                 }

@@ -70,6 +70,7 @@
     <Compile Include="all form\battle_form_extended.Designer.cs">
       <DependentUpon>battle_form_extended.cs</DependentUpon>
     </Compile>
+    <Compile Include="logic\CentralizedImage.cs" />
     <Compile Include="all form\Menu.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -18,11 +18,17 @@ namespace battle_ship.logic
                 img.RotateFlip(RotateFlipType.Rotate90FlipNone);
             }
 
+            int padding = 2;
+            int w = isHorizontal ? length * cellSize - padding : cellSize - padding;
+            int h = isHorizontal ? cellSize - padding : length * cellSize - padding;
+            int x = startColumn * cellSize + padding / 2;
+            int y = startRow * cellSize + padding / 2;
+
             PictureBox enemyShip = new PictureBox
             {
                 Image = img,
-                Location = new Point(startColumn * cellSize, startRow * cellSize),
-                Size = isHorizontal ? new Size(length * cellSize, cellSize) : new Size(cellSize, length * cellSize),
+                Location = new Point(x, y),
+                Size = new Size(w, h),
                 SizeMode = PictureBoxSizeMode.StretchImage,
                 BackColor = Color.Transparent,
                 Parent = pictureBox,
@@ -33,12 +39,9 @@ namespace battle_ship.logic
             {
                 var pb = (PictureBox)s;
                 DrawHitPicture drawHit = new DrawHitPicture();
-                drawHit.PictureHit(e.Graphics, enemyGrid,
-                                   pb.Location.X, pb.Location.Y,
-                                   pb.Width, pb.Height,
-                                   cellSize, gridSize);
+                drawHit.PictureHit(e.Graphics, enemyGrid, pb.Location.X, pb.Location.Y,
+                                   pb.Width, pb.Height, cellSize, gridSize);
             };
-
 
             enemyShipBoxes.Add(enemyShip);
         }

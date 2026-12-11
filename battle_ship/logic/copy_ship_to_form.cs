@@ -19,46 +19,31 @@ namespace battle_ship.logic
 
             foreach (PictureBox Ship in ships)
             {
-                if (Ship == null) continue;
-
-                int deckCount = 1;
-                if (Ship.Tag != null)
-                {
-                    int convertedTag = Convert.ToInt32(Ship.Tag);
-                    if (convertedTag > 0)
-                    {
-                        deckCount = convertedTag;
-                    }
-                }
-                else
-                {
-                    deckCount = Math.Max(1, Math.Max(Ship.Width, Ship.Height) / CellSize);
-                }
-
+                int deckCount = Convert.ToInt32(Ship.Tag);
                 bool isHorizontal = Ship.Width >= Ship.Height;
 
-                // Сдвиг
-                int col = (int)Math.Round((double)Ship.Location.X / CellSize);
-                int row = (int)Math.Round((double)Ship.Location.Y / CellSize);
-
-                if (isHorizontal && col + deckCount > gridSize) col = Math.Max(0, gridSize - deckCount);
-                if (!isHorizontal && row + deckCount > gridSize) row = Math.Max(0, gridSize - deckCount);
+                int padding = 2;
+                int w = isHorizontal ? deckCount * CellSize - padding : CellSize - padding;
+                int h = isHorizontal ? CellSize - padding : deckCount * CellSize - padding;
+                int x = Ship.Location.X + padding / 2;
+                int y = Ship.Location.Y + padding / 2;
 
                 PictureBox newShip = new PictureBox
                 {
                     Image = Ship.Image,
-                    Location = new Point(col * CellSize, row * CellSize),
-                    Size = isHorizontal ? new Size(deckCount * CellSize, CellSize) : new Size(CellSize, deckCount * CellSize),
+                    Location = new Point(x, y),
+                    Size = new Size(w, h),
                     SizeMode = PictureBoxSizeMode.StretchImage,
                     BackColor = Color.Transparent,
                     Parent = pictureBox,
+                    Tag = Ship.Tag
                 };
 
                 newShip.Paint += (s, e) =>
                 {
                     var pb = (PictureBox)s;
-                    drawHit.PictureHit(e.Graphics, playerGrid,
-                                       pb.Location.X, pb.Location.Y,
+                    DrawHitPicture draw = new DrawHitPicture();
+                    drawHit.PictureHit(e.Graphics, playerGrid, pb.Location.X, pb.Location.Y,
                                        pb.Width, pb.Height, CellSize, gridSize);
                 };
             }

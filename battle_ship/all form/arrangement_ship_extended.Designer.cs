@@ -249,9 +249,9 @@
             // Ship5_1
             // 
             this.Ship5_1.Image = global::battle_ship.Properties.Resources.ship5_1;
-            this.Ship5_1.Location = new System.Drawing.Point(807, 193);
+            this.Ship5_1.Location = new System.Drawing.Point(816, 193);
             this.Ship5_1.Name = "Ship5_1";
-            this.Ship5_1.Size = new System.Drawing.Size(25, 156);
+            this.Ship5_1.Size = new System.Drawing.Size(33, 156);
             this.Ship5_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship5_1.TabIndex = 74;
             this.Ship5_1.TabStop = false;
@@ -311,7 +311,7 @@
             this.Ship2_3.Image = global::battle_ship.Properties.Resources.ship2_2;
             this.Ship2_3.Location = new System.Drawing.Point(710, 245);
             this.Ship2_3.Name = "Ship2_3";
-            this.Ship2_3.Size = new System.Drawing.Size(53, 30);
+            this.Ship2_3.Size = new System.Drawing.Size(39, 30);
             this.Ship2_3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship2_3.TabIndex = 69;
             this.Ship2_3.TabStop = false;
@@ -345,9 +345,9 @@
             // Ship3_2
             // 
             this.Ship3_2.Image = global::battle_ship.Properties.Resources.ship3_2;
-            this.Ship3_2.Location = new System.Drawing.Point(655, 193);
+            this.Ship3_2.Location = new System.Drawing.Point(633, 183);
             this.Ship3_2.Name = "Ship3_2";
-            this.Ship3_2.Size = new System.Drawing.Size(27, 76);
+            this.Ship3_2.Size = new System.Drawing.Size(27, 87);
             this.Ship3_2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship3_2.TabIndex = 66;
             this.Ship3_2.TabStop = false;
@@ -357,9 +357,9 @@
             // Ship3_1
             // 
             this.Ship3_1.Image = global::battle_ship.Properties.Resources.ship3_1;
-            this.Ship3_1.Location = new System.Drawing.Point(596, 193);
+            this.Ship3_1.Location = new System.Drawing.Point(582, 183);
             this.Ship3_1.Name = "Ship3_1";
-            this.Ship3_1.Size = new System.Drawing.Size(21, 76);
+            this.Ship3_1.Size = new System.Drawing.Size(28, 92);
             this.Ship3_1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.Ship3_1.TabIndex = 65;
             this.Ship3_1.TabStop = false;
