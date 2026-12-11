@@ -16,13 +16,17 @@ namespace battle_ship.logic
 
             foreach (var box in enemyShipBoxes)
             {
+                int length = Convert.ToInt32(box.Tag);
+                bool isHoriz = box.Width >= box.Height;
+
                 int c0 = box.Location.X / SizeCell;
                 int r0 = box.Location.Y / SizeCell;
-                int c1 = c0 + box.Width / SizeCell - 1;
-                int r1 = r0 + box.Height / SizeCell - 1;
+                int c1 = isHoriz ? c0 + length - 1 : c0;
+                int r1 = isHoriz ? r0 : r0 + length - 1;
 
                 if (row < r0 || row > r1 || column < c0 || column > c1) continue;
 
+                // Проверяем все клетки корабля
                 for (int r = r0; r <= r1; r++)
                 {
                     for (int c = c0; c <= c1; c++)

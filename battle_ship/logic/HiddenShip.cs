@@ -32,7 +32,8 @@ namespace battle_ship.logic
                 SizeMode = PictureBoxSizeMode.StretchImage,
                 BackColor = Color.Transparent,
                 Parent = pictureBox,
-                Visible = false
+                Visible = false,
+                Tag = length,
             };
 
             enemyShip.Paint += (s, e) =>
