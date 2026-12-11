@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using static battle_ship.logic.Setting;
 
 namespace battle_ship.logic
@@ -41,7 +42,9 @@ namespace battle_ship.logic
         /// <param name="onShotMade">Вспомогательный метод</param>
         /// <param name="delayMs">время задержки</param>
         /// <returns>Возвращает перерисовку сетки</returns>
-        public async Task ShootBot(int[,] playerGrid, Action onShotMade, int delayMs = 1000)
+        public async Task ShootBot(int[,] playerGrid, Action onShotMade, int delayMs,
+                           drawing_grid draw, PictureBox playerBoard,
+                           List<PictureBox> playerShipBoxes, int cellSize)
         {
             bool hit = true;
 
@@ -66,9 +69,32 @@ namespace battle_ship.logic
 
                 if (!target.HasValue) break;
 
-                hit = shoot.ShootShip(playerGrid, target.Value.Y, target.Value.X);
+                int row = target.Value.Y;
+                int col = target.Value.X;
 
-                onShotMade.Invoke();
+                int beforeValue = playerGrid[row, col];
+
+                hit = shoot.ShootShip(playerGrid, row, col);
+
+                if (beforeValue == 0)
+                {
+                    draw.AddMissAnimation("assets/Man.gif", row, col, playerBoard);
+                }
+
+                if (beforeValue == 1 && hit)
+                {
+                    IsDestroyedShip destroyed = new IsDestroyedShip();
+
+                    if (destroyed.IsDestroyed(playerGrid, row, col, cellSize, out PictureBox destroyedBox, playerShipBoxes))
+                    {
+                        destroyedBox.Visible = true;
+                        destroyedBox.Refresh();
+
+
+                        draw.DestroyedShipsCells.Add(new Point(col, row));
+                    }
+                }
+                onShotMade?.Invoke();
             }
         }
 

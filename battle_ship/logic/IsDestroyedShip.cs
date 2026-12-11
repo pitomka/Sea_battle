@@ -26,7 +26,6 @@ namespace battle_ship.logic
 
                 if (row < r0 || row > r1 || column < c0 || column > c1) continue;
 
-                // Проверяем все клетки корабля
                 for (int r = r0; r <= r1; r++)
                 {
                     for (int c = c0; c <= c1; c++)

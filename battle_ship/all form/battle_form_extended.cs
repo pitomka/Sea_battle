@@ -24,7 +24,7 @@ namespace battle_ship.all_form
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
         private int[,] enemyGrid = new int[17, 17];
         private int[,] _playerGrid;
-
+        private List<PictureBox> playerShipBoxes = new List<PictureBox>();
 
         public battle_form_extended(PictureBox[] placedShips, int[,] playerGrid)
         {
@@ -75,6 +75,8 @@ namespace battle_ship.all_form
                 {
                     destroyedBox.Visible = true;
                     destroyedBox.Refresh();
+
+                    draw.DestroyedShipsCells.Add(new Point(column, row));
                 }
             }
 
@@ -92,6 +94,7 @@ namespace battle_ship.all_form
 
             if (BotMove == 0)
             {
+                draw.AddMissAnimation("assets/Man.gif", row, column, pictureBox2);
                 isBotTurn = true;
                 pictureBox2.Enabled = false;
 
@@ -103,7 +106,7 @@ namespace battle_ship.all_form
 
                         pictureBox1.Invalidate();
                         render.ReRender(pictureBox1);
-                    }, 1000);
+                    }, 1000, draw, pictureBox1, playerShipBoxes, SizeCell);
                 }
                 finally
                 {

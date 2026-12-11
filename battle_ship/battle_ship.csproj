@@ -101,6 +101,7 @@
     <Compile Include="logic\DrawHitPicture.cs" />
     <Compile Include="logic\drawing_grid.cs" />
     <Compile Include="logic\GenerateShip.cs" />
+    <Compile Include="logic\GifAnimated.cs" />
     <Compile Include="logic\HiddenShip.cs" />
     <Compile Include="logic\IsDestroyedShip.cs" />
     <Compile Include="logic\Music.cs" />
