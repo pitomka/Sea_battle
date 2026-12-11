@@ -32,6 +32,7 @@
             this.checkBoxMedium = new System.Windows.Forms.CheckBox();
             this.checkBoxHard = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.button1 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // checkBoxEasy
@@ -83,11 +84,22 @@
             this.label1.TabIndex = 3;
             this.label1.Text = "Выберите уровень бота";
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(549, 302);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(215, 63);
+            this.button1.TabIndex = 4;
+            this.button1.Text = "Назад";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
             // Settings_Form
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(776, 377);
+            this.Controls.Add(this.button1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.checkBoxHard);
             this.Controls.Add(this.checkBoxMedium);
@@ -109,5 +121,6 @@
         private System.Windows.Forms.CheckBox checkBoxMedium;
         private System.Windows.Forms.CheckBox checkBoxHard;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button button1;
     }
 }

@@ -70,6 +70,18 @@
     <Compile Include="all form\battle_form_extended.Designer.cs">
       <DependentUpon>battle_form_extended.cs</DependentUpon>
     </Compile>
+    <Compile Include="all form\Lose_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\Lose_Form.Designer.cs">
+      <DependentUpon>Lose_Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="all form\Win_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="all form\Win_Form.Designer.cs">
+      <DependentUpon>Win_Form.cs</DependentUpon>
+    </Compile>
     <Compile Include="logic\CentralizedImage.cs" />
     <Compile Include="all form\Menu.cs">
       <SubType>Form</SubType>
@@ -98,7 +110,6 @@
     <Compile Include="logic\rotate.cs" />
     <Compile Include="logic\Setting.cs" />
     <Compile Include="logic\ShootingShip.cs" />
-    <Compile Include="logic\SoundPlay.cs" />
     <Compile Include="logic\WinLose.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -120,11 +131,17 @@
     <EmbeddedResource Include="all form\battle_form_extended.resx">
       <DependentUpon>battle_form_extended.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="all form\Lose_Form.resx">
+      <DependentUpon>Lose_Form.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="all form\Menu.resx">
       <DependentUpon>Menu.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="all form\mode_select.resx">
       <DependentUpon>mode_select.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="all form\Win_Form.resx">
+      <DependentUpon>Win_Form.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

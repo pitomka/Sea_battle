@@ -11,11 +11,10 @@ namespace battle_ship.logic
 {
     public class ShootingShip
     {
-        private static SoundPlayer hitSound = new SoundPlayer("assets/HitShip.wav");
-        private static SoundPlayer missSound = new SoundPlayer("assets/Burst.wav");
         public bool ShootShip(int[,] playerGrid, int row, int column)
         {
-            SoundPlay sound = new SoundPlay();
+            Music music = new Music();
+  
             int gridSize = playerGrid.GetLength(0);
 
             if (playerGrid[row, column] == 2 || playerGrid[row, column] == 3)
@@ -27,13 +26,13 @@ namespace battle_ship.logic
             if (playerGrid[row, column] == 0)
             {
                 playerGrid[row, column] = 2;
-                sound.PlaySound(missSound);
+                music.PlayOnce("assets/Burst.wav");
                 return false;
             }
 
             // Попал
             playerGrid[row, column] = 3;
-            sound.PlaySound(hitSound);
+            music.PlayOnce("assets/HitShip.wav");
 
             List<Point> shipCells = new List<Point>();
             Queue<Point> queue = new Queue<Point>();

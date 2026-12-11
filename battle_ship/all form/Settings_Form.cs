@@ -43,5 +43,13 @@ namespace battle_ship
             checkBoxMedium.Checked = GameSettings.CurrentDifficulty == Difficulty.Medium;
             checkBoxHard.Checked = GameSettings.CurrentDifficulty == Difficulty.Hard;
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Menu menu = new Menu();
+            menu.ShowDialog();
+            this.Close();
+            return;
+        }
     }
 }
