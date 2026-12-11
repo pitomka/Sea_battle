@@ -25,7 +25,7 @@ namespace battle_ship.all_form
             arrangement_ship arrangement = new arrangement_ship();
             this.Visible = false;
             arrangement.ShowDialog();
-            this.Visible = true;
+            this.Close();
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -33,7 +33,7 @@ namespace battle_ship.all_form
             arrangement_ship_extended arrangement = new arrangement_ship_extended();
             this.Visible = false;
             arrangement.ShowDialog();
-            this.Visible = true;
+            this.Close();
         }
     }
 }
