@@ -13,6 +13,11 @@ namespace battle_ship.logic
         private static readonly Random random = new Random();
         private readonly ShootingShip shoot = new ShootingShip();
 
+
+        /// <summary>
+        /// Задает в настройках уровень сложности(по умолчанию легко)
+        /// </summary>
+        /// <param name="playerGrid">Масив кораблей игрока</param>
         public void ShootBot(int[,] playerGrid)
         {
             switch (GameSettings.CurrentDifficulty)
@@ -29,6 +34,13 @@ namespace battle_ship.logic
             }
         }
 
+        /// <summary>
+        /// В зависимости от текущей настройки, бот вызывает один из трех алгоритмов и получает координаты клетки корабля
+        /// </summary>
+        /// <param name="playerGrid">Масив кораблей игрока</param>
+        /// <param name="onShotMade">Вспомогательный метод</param>
+        /// <param name="delayMs">время задержки</param>
+        /// <returns>Возвращает перерисовку сетки</returns>
         public async Task ShootBot(int[,] playerGrid, Action onShotMade, int delayMs = 1000)
         {
             bool hit = true;
@@ -60,6 +72,12 @@ namespace battle_ship.logic
             }
         }
 
+
+        /// <summary>
+        /// Ищет целый корабль
+        /// </summary>
+        /// <param name="grid">Масив кораблей игрока</param>
+        /// <returns>Возвращает правда ли на клетке стоит корабль</returns>
         private bool HasRemainingShips(int[,] grid)
         {
             int size = grid.GetLength(0);
@@ -73,6 +91,12 @@ namespace battle_ship.logic
             return false;
         }
 
+
+        /// <summary>
+        /// Логика стрельбы легкого бота: стреляет рандомно
+        /// </summary>
+        /// <param name="playerGrid">Масив кораблей игрока</param>
+        /// <returns>Возвращает координату</returns>
         private Point? BotEasy(int[,] playerGrid)
         {
             var available = GetAvailableCells(playerGrid);
@@ -81,6 +105,11 @@ namespace battle_ship.logic
             return available[random.Next(available.Count)];
         }
 
+        /// <summary>
+        /// Логика стрельбы среднего бота: стреляет рандомно, но если находит корабль стреляет именно по нему
+        /// </summary>
+        /// <param name="playerGrid">Масив кораблей игрока</param>
+        /// <returns>Возврщает координату корабля</returns>
         private Point? BotMedium(int[,] playerGrid)
         {
             Point? finishTarget = GetTargetToFinishShip(playerGrid);
@@ -92,6 +121,11 @@ namespace battle_ship.logic
             return BotEasy(playerGrid);
         }
 
+        /// <summary>
+        /// Логика трудного бота: стреляет рандомно, имеет шанс узнать где стоит корабль и стреляет по нему
+        /// </summary>
+        /// <param name="playerGrid">Масив кораблей игрока</param>
+        /// <returns>Возврщает координату корабля и рисует</returns>
         private Point? BotHard(int[,] playerGrid)
         {
             Point? finishTarget = GetTargetToFinishShip(playerGrid);
@@ -104,7 +138,7 @@ namespace battle_ship.logic
             if (available.Count == 0) return null;
 
             var shipCells = GetRemainingShipCells(playerGrid);
-            if (shipCells.Count > 0 && random.Next(100) < 25)
+            if (shipCells.Count > 0 && random.Next(100) < 10)
             {
                 return shipCells[random.Next(shipCells.Count)];
             }
@@ -114,6 +148,12 @@ namespace battle_ship.logic
             return pool[random.Next(pool.Count)];
         }
 
+
+        /// <summary>
+        /// Логика добивания раненого корабля
+        /// </summary>
+        /// <param name="grid">Масив кораблей игрока</param>
+        /// <returns>Возвращает координату корабля если попал или ничего</returns>
         private Point? GetTargetToFinishShip(int[,] grid)
         {
             int size = grid.GetLength(0);

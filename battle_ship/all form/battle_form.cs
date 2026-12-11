@@ -85,7 +85,7 @@ namespace battle_ship.all_form
             if (winlose.FullDestroyed(enemyGrid))
             {
                 gameOver = true;
-                MessageBox.Show("Вы победили! Флот противника уничтожен.", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Вы победили! Флот противника уничтожен", "Победа", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
                 Menu menu = new Menu();
                 this.Visible = false;
