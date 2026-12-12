@@ -16,7 +16,8 @@ namespace battle_ship.all_form
         public Bot bot = new Bot();
         public ShootingShip shoot = new ShootingShip();
         public IsDestroyedShip destroyed = new IsDestroyedShip();
-        public drawing_grid draw = new drawing_grid(17, 30);
+        public drawing_grid drawPlayer = new drawing_grid(17, 30, "img/ManImg.png");
+        public drawing_grid drawEnemy = new drawing_grid(17, 30, "img/ManImg.png");
         private bool isBotTurn = false;
         private bool gameOver = false;
         private int gridSize = 17;
@@ -36,7 +37,7 @@ namespace battle_ship.all_form
             _playerGrid = playerGrid;
 
             copy_ship_to_form copy = new copy_ship_to_form();
-            copy.CopyShip(placedShips, pictureBox1, SizeCell, _playerGrid, gridSize);
+            copy.CopyShip(placedShips, pictureBox1, 30, playerGrid, gridSize, playerShipBoxes);
 
             GenerateShip generateShip = new GenerateShip();
             generateShip.Generate_to_extendedForm(pictureBox2, enemyGrid, enemyShipBoxes);
@@ -44,12 +45,12 @@ namespace battle_ship.all_form
 
         private void pictureBox1_Paint_1(object sender, PaintEventArgs e)
         {
-            draw.GridDrawing(e.Graphics, _playerGrid);
+            drawPlayer.GridDrawing(e.Graphics, _playerGrid);
         }
 
         private void pictureBox2_Paint(object sender, PaintEventArgs e)
         {
-            draw.GridDrawing(e.Graphics, enemyGrid);
+            drawEnemy.GridDrawing(e.Graphics, enemyGrid);
         }
 
         private async void pictureBox2_MouseClick(object sender, MouseEventArgs e)
@@ -71,12 +72,12 @@ namespace battle_ship.all_form
 
             if (BotMove == 1)
             {
-                if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes))
+                if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes, out List<Point> shipCells))
                 {
                     destroyedBox.Visible = true;
                     destroyedBox.Refresh();
 
-                    draw.DestroyedShipsCells.Add(new Point(column, row));
+                    drawEnemy.AddDestroyedShip(shipCells);
                 }
             }
 
@@ -94,7 +95,7 @@ namespace battle_ship.all_form
 
             if (BotMove == 0)
             {
-                draw.AddMissAnimation("assets/Man.gif", row, column, pictureBox2);
+                drawEnemy.AddMissAnimation("assets/Man.gif", row, column, pictureBox2);
                 isBotTurn = true;
                 pictureBox2.Enabled = false;
 
@@ -103,10 +104,9 @@ namespace battle_ship.all_form
                     await bot.ShootBot(_playerGrid, () =>
                     {
                         if (this.IsDisposed || pictureBox1.IsDisposed) return;
-
                         pictureBox1.Invalidate();
                         render.ReRender(pictureBox1);
-                    }, 1000, draw, pictureBox1, playerShipBoxes, SizeCell);
+                    }, 1000, drawPlayer, pictureBox1, playerShipBoxes, SizeCell);
                 }
                 finally
                 {

@@ -35,7 +35,7 @@ namespace battle_ship.all_form
 
         private void pictureBox1_Paint(object sender, PaintEventArgs e)
         {
-            drawing_grid draw = new drawing_grid(GridSize, SizeCell);
+            drawing_grid draw = new drawing_grid(GridSize, SizeCell, "img/ManImg.png");
             draw.GridDrawing(e.Graphics, playerGrid);
 
             if (previewRow < 0 || previewColumn < 0) return;

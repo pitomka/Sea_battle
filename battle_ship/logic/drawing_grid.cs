@@ -17,12 +17,20 @@ namespace battle_ship.logic
         private Image _destroyedOverlay;
         public List<Point> DestroyedShipsCells = new List<Point>();
 
+        public Image DestroyedShipImage = null;
+
+        public List<Point> DestroyedShipsPerimeter = new List<Point>();
+
+        private HashSet<Point> _shipsCells = new HashSet<Point>();
+
         private List<GifAnimated> _activeAnimations = new List<GifAnimated>();
 
-        public drawing_grid(int GridSize, int cellsize)
+        public drawing_grid(int GridSize, int cellsize, string destroyedImagePath)
         {
             _GridSize = GridSize;
             _CellSize = cellsize;
+
+            DestroyedShipImage = Image.FromFile(destroyedImagePath);
         }
 
         public void AddMissAnimation(string gifPath, int row, int column, Control parent)
@@ -74,16 +82,52 @@ namespace battle_ship.logic
                                 graphics.DrawLine(redPen, x + 4, y + 4, x + _CellSize - 4, y + _CellSize - 4);
                                 graphics.DrawLine(redPen, x + _CellSize - 4, y + 4, x + 4, y + _CellSize - 4);
                             }
+                        }
+                    }
 
-                            if (DestroyedShipsCells.Contains(new Point(column, row)) && _destroyedOverlay != null)
-                            {
-                                graphics.DrawImage(_destroyedOverlay, new Rectangle(x, y, _CellSize, _CellSize));
-                            }
+                    if (DestroyedShipsPerimeter.Contains(new Point(column, row)) && DestroyedShipImage != null)
+                    {
+                        int offset = 2;
+                        graphics.DrawImage(DestroyedShipImage,
+                            new Rectangle(
+                                x + offset,
+                                y + offset,
+                                _CellSize - offset * 2,
+                                _CellSize - offset * 2
+                            ));
+                    }
+                }
+            }
+        }
+
+        public void AddDestroyedShip(List<Point> shipCells)
+        {
+            foreach (var cell in shipCells)
+            {
+                _shipsCells.Add(cell);
+
+                for (int dr = -1; dr <= 1; dr++)
+                {
+                    for (int dc = -1; dc <= 1; dc++)
+                    {
+                        if (dr == 0 && dc == 0) continue;
+
+                        int r = cell.Y + dr;
+                        int c = cell.X + dc;
+
+                        // Проверка границ поля
+                        if (r >= 0 && r < _GridSize && c >= 0 && c < _GridSize)
+                        {
+                            DestroyedShipsPerimeter.Add(new Point(c, r));
                         }
                     }
                 }
             }
 
+            foreach (var shipCell in _shipsCells)
+            {
+                DestroyedShipsPerimeter.Remove(shipCell);
+            }
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,9 +11,12 @@ namespace battle_ship.logic
 {
     public class IsDestroyedShip
     {
-        public bool IsDestroyed(int[,] playerGrid, int row, int column, int SizeCell, out PictureBox destroyedBox, List<PictureBox> enemyShipBoxes)
+        public bool IsDestroyed(int[,] grid, int row, int column, int SizeCell,
+                        out PictureBox destroyedBox, List<PictureBox> enemyShipBoxes,
+                        out List<Point> shipCells)
         {
             destroyedBox = null;
+            shipCells = new List<Point>();
 
             foreach (var box in enemyShipBoxes)
             {
@@ -26,19 +30,35 @@ namespace battle_ship.logic
 
                 if (row < r0 || row > r1 || column < c0 || column > c1) continue;
 
+                bool isFullyDestroyed = true;
+
                 for (int r = r0; r <= r1; r++)
                 {
                     for (int c = c0; c <= c1; c++)
                     {
-                        if (playerGrid[r, c] != 3)
-                            return false;
+                        if (grid[r, c] != 3)
+                        {
+                            isFullyDestroyed = false;
+                            break;
+                        }
                     }
+                    if (!isFullyDestroyed) break;
                 }
 
-                destroyedBox = box;
-                return true;
-            }
+                if (isFullyDestroyed)
+                {
+                    destroyedBox = box;
 
+                    for (int r = r0; r <= r1; r++)
+                    {
+                        for (int c = c0; c <= c1; c++)
+                        {
+                            shipCells.Add(new Point(c, r));
+                        }
+                    }
+                    return true;
+                }
+            }
             return false;
         }
     }

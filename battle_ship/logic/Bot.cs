@@ -84,14 +84,14 @@ namespace battle_ship.logic
                 if (beforeValue == 1 && hit)
                 {
                     IsDestroyedShip destroyed = new IsDestroyedShip();
-
-                    if (destroyed.IsDestroyed(playerGrid, row, col, cellSize, out PictureBox destroyedBox, playerShipBoxes))
+                    if (destroyed.IsDestroyed(playerGrid, row, col, cellSize, out PictureBox destroyedBox, playerShipBoxes, out List<Point> shipCells))
                     {
-                        destroyedBox.Visible = true;
-                        destroyedBox.Refresh();
-
-
-                        draw.DestroyedShipsCells.Add(new Point(col, row));
+                        if (destroyedBox != null)
+                        {
+                            destroyedBox.Visible = true;
+                            destroyedBox.Refresh();
+                        }
+                        draw.AddDestroyedShip(shipCells);
                     }
                 }
                 onShotMade?.Invoke();

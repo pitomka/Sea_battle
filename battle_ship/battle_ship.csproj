@@ -186,6 +186,9 @@
     <Content Include="img\fon-ship.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="img\ManImg.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="img\reboot.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
