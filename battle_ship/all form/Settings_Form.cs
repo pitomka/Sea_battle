@@ -20,6 +20,10 @@ namespace battle_ship
             InitializeComponent();
             Music music = new Music();
             music.Play("assets/MusicFon.wav");
+
+            trackBar1.Minimum = 0;
+            trackBar1.Maximum = 10;
+            trackBar1.Value = (int)(GameSettings.Volume * 10); // начальное значение
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
@@ -46,7 +50,19 @@ namespace battle_ship
 
         private void button1_Click(object sender, EventArgs e)
         {
+            GameSettings.Volume = trackBar1.Value / 10.0f;
+
+            Music music = new Music();
+
+            music.Stop();
+            music.Play("assets/MusicFon.wav");
+
             this.Close();
+        }
+
+        private void trackBar1_Scroll(object sender, EventArgs e)
+        {
+            GameSettings.Volume = trackBar1.Value / 10.0f;
         }
     }
 }

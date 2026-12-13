@@ -36,7 +36,7 @@ namespace battle_ship.logic
                 if (_frameCount > 1)
                 {
                     _timer = new Timer();
-                    _timer.Interval = 10;
+                    _timer.Interval = 50;
                     _timer.Tick += (s, e) =>
                     {
                         _currentFrame++;

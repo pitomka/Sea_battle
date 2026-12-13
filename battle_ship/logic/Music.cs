@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
-using System.Media;
+using static battle_ship.logic.Setting;
 
 namespace battle_ship.logic
 {
@@ -12,26 +14,29 @@ namespace battle_ship.logic
         private static SoundPlayer _player;
         private static string _currentPath;
 
-        public void Play(string path, bool loop = true)
+        public async void Play(string path, bool loop = true)
         {
-            if (_currentPath == path && _player != null)
-                return;
 
             Stop();
 
             try
             {
-                _player = new SoundPlayer(path);
+                // Загружаем WAV в память и меняем громкость
+                Stream adjustedStream = await Task.Run(() => AdjustVolume(path, GameSettings.Volume));
+
+                _player = new SoundPlayer(adjustedStream);
                 _player.Load();
+
                 if (loop)
                     _player.PlayLooping();
                 else
                     _player.Play();
+
                 _currentPath = path;
             }
-            catch (Exception ex)
+            catch
             {
-                System.Diagnostics.Debug.WriteLine($"Music error: {ex.Message}");
+
             }
         }
 
@@ -64,6 +69,38 @@ namespace battle_ship.logic
             _player?.Dispose();
             _player = null;
             _currentPath = null;
+        }
+
+        private static Stream AdjustVolume(string filePath, float volume)
+        {
+            if (volume >= 0.99f) return File.OpenRead(filePath);
+
+            byte[] fileBytes = File.ReadAllBytes(filePath);
+
+            int dataIndex = -1;
+            for (int i = 0; i < fileBytes.Length - 4; i++)
+            {
+                if (fileBytes[i] == 'd' && fileBytes[i + 1] == 'a' &&
+                    fileBytes[i + 2] == 't' && fileBytes[i + 3] == 'a')
+                {
+                    dataIndex = i + 8;
+                    break;
+                }
+            }
+
+
+            for (int i = dataIndex; i < fileBytes.Length - 1; i += 2)
+            {
+                short sample = BitConverter.ToInt16(fileBytes, i);
+
+                sample = (short)(sample * volume);
+
+                byte[] newBytes = BitConverter.GetBytes(sample);
+                fileBytes[i] = newBytes[0];
+                fileBytes[i + 1] = newBytes[1];
+            }
+
+            return new MemoryStream(fileBytes);
         }
     }
 }

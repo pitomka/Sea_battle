@@ -20,6 +20,7 @@ namespace battle_ship.logic
         public static class GameSettings
         {
             public static Difficulty CurrentDifficulty { get; set; } = Difficulty.Easy;
+            public static float Volume { get; set; } = 0.5f;
         }
     }
 }
