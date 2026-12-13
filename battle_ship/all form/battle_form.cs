@@ -24,6 +24,8 @@ namespace battle_ship.all_form
         private int gridSize = 12;
         private int SizeCell = 35;
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
+        private List<PictureBox> playerMines = new List<PictureBox>();
+        private List<PictureBox> enemyMines = new List<PictureBox>();
         private int[,] enemyGrid = new int[12, 12];
         private int[,] _playerGrid;
         private List<PictureBox> playerShipBoxes = new List<PictureBox>();
@@ -110,7 +112,7 @@ namespace battle_ship.all_form
                         if (this.IsDisposed || pictureBox1.IsDisposed) return;
                         pictureBox1.Invalidate();
                         render.ReRender(pictureBox1);
-                    }, 1000, drawPlayer, pictureBox1, playerShipBoxes, SizeCell);
+                    }, 1000, drawPlayer, pictureBox1, playerShipBoxes, SizeCell, enemyGrid, playerMines);
                 }
                 finally
                 {

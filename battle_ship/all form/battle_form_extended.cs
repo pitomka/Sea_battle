@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -23,6 +24,8 @@ namespace battle_ship.all_form
         private int gridSize = 17;
         private int SizeCell = 30;
         private List<PictureBox> enemyShipBoxes = new List<PictureBox>();
+        private List<PictureBox> playerMines = new List<PictureBox>();
+        private List<PictureBox> enemyMines = new List<PictureBox>();
         private int[,] enemyGrid = new int[17, 17];
         private int[,] _playerGrid;
         private List<PictureBox> playerShipBoxes = new List<PictureBox>();
@@ -41,6 +44,12 @@ namespace battle_ship.all_form
 
             GenerateShip generateShip = new GenerateShip();
             generateShip.Generate_to_extendedForm(pictureBox2, enemyGrid, enemyShipBoxes);
+
+            generateShip.GenerateMines(pictureBox2, enemyGrid, enemyMines, 17, 30, 20);
+            generateShip.GenerateMines(pictureBox1, _playerGrid, playerMines, 17, 30, 200);
+
+            foreach (var mine in playerMines) mine.Visible = true;
+            foreach (var mine in enemyMines) mine.Visible = false;
         }
 
         private void pictureBox1_Paint_1(object sender, PaintEventArgs e)
@@ -68,17 +77,32 @@ namespace battle_ship.all_form
             if (enemyGrid[row, column] == 2 || enemyGrid[row, column] == 3) return;
 
             int BotMove = enemyGrid[row, column];
-            shoot.ShootShip(enemyGrid, row, column);
+
+            if (BotMove == 4)
+            {
+                SoundPlayer boomSound = new SoundPlayer("assets/HitShip.wav");
+                boomSound.Play();
+
+                enemyGrid[row, column] = 3;
+
+                var mine = enemyMines.FirstOrDefault(m => m.Location.X / SizeCell == column && m.Location.Y / SizeCell == row);
+                if (mine != null) mine.Visible = false;
+
+
+                pictureBox2.Invalidate(); 
+
+                pictureBox1.Invalidate();
+            }
+                shoot.ShootShip(enemyGrid, row, column);
 
             if (BotMove == 1)
-            {
-                if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes, out List<Point> shipCells))
                 {
-                    destroyedBox.Visible = true;
-                    destroyedBox.Refresh();
-
-                    drawEnemy.AddDestroyedShip(shipCells);
-                }
+                    if (destroyed.IsDestroyed(enemyGrid, row, column, SizeCell, out PictureBox destroyedBox, enemyShipBoxes, out List<Point> shipCells))
+                    {
+                        destroyedBox.Visible = true;
+                        destroyedBox.Refresh();
+                        drawEnemy.AddDestroyedShip(shipCells);
+                    }
             }
 
             RenderShip render = new RenderShip();
@@ -106,7 +130,7 @@ namespace battle_ship.all_form
                         if (this.IsDisposed || pictureBox1.IsDisposed) return;
                         pictureBox1.Invalidate();
                         render.ReRender(pictureBox1);
-                    }, 1000, drawPlayer, pictureBox1, playerShipBoxes, SizeCell);
+                    }, 1000, drawPlayer, pictureBox1, playerShipBoxes, SizeCell, enemyGrid, playerMines);
                 }
                 finally
                 {

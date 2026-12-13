@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -44,7 +45,8 @@ namespace battle_ship.logic
         /// <returns>Возвращает перерисовку сетки</returns>
         public async Task ShootBot(int[,] playerGrid, Action onShotMade, int delayMs,
                            drawing_grid draw, PictureBox playerBoard,
-                           List<PictureBox> playerShipBoxes, int cellSize)
+                           List<PictureBox> playerShipBoxes, int cellSize,
+                           int[,] enemyGrid, List<PictureBox> playerMines)
         {
             bool hit = true;
 
@@ -74,7 +76,23 @@ namespace battle_ship.logic
 
                 int beforeValue = playerGrid[row, col];
 
-                hit = shoot.ShootShip(playerGrid, row, col);
+                if (beforeValue == 4)
+                {
+                    SoundPlayer boomSound = new SoundPlayer("assets/HitShip.wav");
+                    boomSound.Play();
+
+                    playerGrid[row, col] = 3;
+
+                    var mine = playerMines.FirstOrDefault(m => m.Location.X / cellSize == col && m.Location.Y / cellSize == row);
+                    if (mine != null) mine.Visible = false;
+
+
+                    onShotMade.Invoke();
+                    hit = false;
+
+                    continue;
+                }
+                    hit = shoot.ShootShip(playerGrid, row, col);
 
                 if (beforeValue == 0)
                 {
@@ -243,7 +261,7 @@ namespace battle_ship.logic
             return null;
         }
 
-        private bool IsUnshot(int cellValue) => cellValue == 0 || cellValue == 1;
+        private bool IsUnshot(int cellValue) => cellValue == 0 || cellValue == 1 || cellValue == 4;
 
         private List<Point> GetAvailableCells(int[,] grid)
         {

@@ -1,9 +1,10 @@
-﻿using System;
+﻿using battle_ship.all_form;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace battle_ship.logic
@@ -75,6 +76,38 @@ namespace battle_ship.logic
                         hidden.Hidden(row, col, ship.length, isHorizontal, ship.img, 30, pictureBox, boxes, enemyGrid, 17);
                         placed = true;
                     }
+                }
+            }
+        }
+
+        public void GenerateMines(PictureBox pictureBox, int[,] grid, List<PictureBox> mineBoxes, int gridSize, int cellSize, int mineCount = 3)
+        {
+            Random rnd = new Random();
+            CentralizedImage center = new CentralizedImage();
+            Image mineImage = Image.FromFile("img/Mine.png");
+
+            int placed = 0;
+            while (placed < mineCount)
+            {
+                int row = rnd.Next(0, gridSize);
+                int col = rnd.Next(0, gridSize);
+
+                if (grid[row, col] == 0)
+                {
+                    grid[row, col] = 4;
+
+                    PictureBox minePic = new PictureBox
+                    {
+                        Image = mineImage,
+                        SizeMode = PictureBoxSizeMode.StretchImage,
+                        BackColor = Color.Transparent,
+                        Parent = pictureBox
+                    };
+
+                    center.CenterImage(minePic, col, row, 1, true, cellSize);
+
+                    mineBoxes.Add(minePic);
+                    placed++;
                 }
             }
         }

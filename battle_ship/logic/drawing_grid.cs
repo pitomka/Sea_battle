@@ -69,11 +69,6 @@ namespace battle_ship.logic
                             {
                                 anim.Draw(graphics, _CellSize);
                             }
-                            else
-                            {
-                                int dotSize = 6;
-                                graphics.FillEllipse(Brushes.DarkSlateGray, x + (_CellSize - dotSize) / 2, y + (_CellSize - dotSize) / 2, dotSize, dotSize);
-                            }
                         }
                         else if (grid[row, column] == 3)
                         {
@@ -82,6 +77,9 @@ namespace battle_ship.logic
                                 graphics.DrawLine(redPen, x + 4, y + 4, x + _CellSize - 4, y + _CellSize - 4);
                                 graphics.DrawLine(redPen, x + _CellSize - 4, y + 4, x + 4, y + _CellSize - 4);
                             }
+                        } else if (grid[row, column] == 4)
+                        {
+
                         }
                     }
 
