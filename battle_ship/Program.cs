@@ -16,6 +16,7 @@ namespace battle_ship
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            battle_ship.logic.Setting.GameSettings.Load();
             Application.Run(new Menu());
         }
     }

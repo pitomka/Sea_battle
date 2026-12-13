@@ -52,10 +52,23 @@ namespace battle_ship
         {
             GameSettings.Volume = trackBar1.Value / 10.0f;
 
-            Music music = new Music();
+            if (checkBoxEasy.Checked)
+            {
+                GameSettings.CurrentDifficulty = Difficulty.Easy;
+            }
+            else if (checkBoxMedium.Checked)
+            {
+                GameSettings.CurrentDifficulty = Difficulty.Medium;
+            }
+            else if (checkBoxHard.Checked)
+            {
+                GameSettings.CurrentDifficulty = Difficulty.Hard;
+            } 
 
+            Music music = new Music();
             music.Stop();
             music.Play("assets/MusicFon.wav");
+            GameSettings.Save();
 
             this.Close();
         }
