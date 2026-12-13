@@ -9,6 +9,9 @@ namespace battle_ship.logic
 {
     public class replace_ship
     {
+        /// <summary>
+        /// логика перетаскивания кораблей
+        /// </summary>
         public void PlaceShip(object sender, PictureBox pictureBox1, MouseEventArgs e, int[,] playerGrid, int SizeCell)
         {
             if (e.Button == MouseButtons.Left)

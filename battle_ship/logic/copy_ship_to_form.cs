@@ -11,6 +11,9 @@ namespace battle_ship.logic
 {
     public class copy_ship_to_form
     {
+        /// <summary>
+        /// переносит корабли с формы расстановки на форму боя
+        /// </summary>
         public void CopyShip(PictureBox[] ships, PictureBox pictureBox, int CellSize, int[,] playerGrid, int gridSize, List<PictureBox> createdShips)
         {
             if (ships == null || playerGrid == null || CellSize <= 0) return;

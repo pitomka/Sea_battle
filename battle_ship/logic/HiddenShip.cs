@@ -10,6 +10,10 @@ namespace battle_ship.logic
 {
     public class HiddenShip
     {
+
+        /// <summary>
+        /// создает и настраивает невидимые корабли для бота на сетке
+        /// </summary>
         public void Hidden(int startRow, int startColumn, int length, bool isHorizontal, Image shipImage, int cellSize, PictureBox pictureBox, List<PictureBox> enemyShipBoxes, int[,] enemyGrid, int gridSize)
         {
             Image img = (Image)shipImage.Clone();

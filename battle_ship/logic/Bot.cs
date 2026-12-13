@@ -37,7 +37,8 @@ namespace battle_ship.logic
         }
 
         /// <summary>
-        /// В зависимости от текущей настройки, бот вызывает один из трех алгоритмов и получает координаты клетки корабля
+        /// В зависимости от текущей настройки, 
+        /// бот вызывает один из трех алгоритмов и получает координаты клетки корабля
         /// </summary>
         /// <param name="playerGrid">Масив кораблей игрока</param>
         /// <param name="onShotMade">Вспомогательный метод</param>
@@ -84,7 +85,10 @@ namespace battle_ship.logic
                     playerGrid[row, col] = 3;
 
                     var mine = playerMines.FirstOrDefault(m => m.Location.X / cellSize == col && m.Location.Y / cellSize == row);
-                    if (mine != null) mine.Visible = false;
+                    if (mine != null) 
+                    { 
+                        mine.Visible = false;
+                    } 
 
 
                     onShotMade.Invoke();
@@ -118,7 +122,7 @@ namespace battle_ship.logic
 
 
         /// <summary>
-        /// Ищет целый корабль
+        /// Проверка на не подбитые корабли
         /// </summary>
         /// <param name="grid">Масив кораблей игрока</param>
         /// <returns>Возвращает правда ли на клетке стоит корабль</returns>
@@ -182,7 +186,7 @@ namespace battle_ship.logic
             if (available.Count == 0) return null;
 
             var shipCells = GetRemainingShipCells(playerGrid);
-            if (shipCells.Count > 0 && random.Next(100) < 10)
+            if (shipCells.Count > 0 && random.Next(100) < 10) // шанс найти корабль
             {
                 return shipCells[random.Next(shipCells.Count)];
             }
@@ -194,7 +198,8 @@ namespace battle_ship.logic
 
 
         /// <summary>
-        /// Логика добивания раненого корабля
+        /// ищет, куда боту выстрелить, чтобы добить уже подбитый,
+        /// но ещё не потопленный корабль
         /// </summary>
         /// <param name="grid">Масив кораблей игрока</param>
         /// <returns>Возвращает координату корабля если попал или ничего</returns>
@@ -261,8 +266,14 @@ namespace battle_ship.logic
             return null;
         }
 
+        /// <summary>
+        /// Проверка можно ли стрелять в эту клетку
+        /// </summary>
         private bool IsUnshot(int cellValue) => cellValue == 0 || cellValue == 1 || cellValue == 4;
 
+        /// <summary>
+        /// собирает список всех координат, куда бот ещё может выстрелить
+        /// </summary>
         private List<Point> GetAvailableCells(int[,] grid)
         {
             int size = grid.GetLength(0);
@@ -273,6 +284,10 @@ namespace battle_ship.logic
             return list;
         }
 
+
+        /// <summary>
+        /// собирает координаты всех целых клеток кораблей на поле
+        /// </summary>
         private List<Point> GetRemainingShipCells(int[,] grid)
         {
             int size = grid.GetLength(0);
@@ -283,11 +298,18 @@ namespace battle_ship.logic
             return list;
         }
 
+        /// <summary>
+        /// фильтрует список доступных клеток, оставляя только
+        /// шахматный порядок
+        /// </summary>
         private List<Point> GetCheckerboardCells(List<Point> available)
         {
             List<Point> checker = new List<Point>();
             foreach (var p in available)
-                if ((p.X + p.Y) % 2 == 0) checker.Add(p);
+                if ((p.X + p.Y) % 2 == 0)
+                {
+                    checker.Add(p);
+                }
             return checker;
         }
     }

@@ -33,6 +33,9 @@ namespace battle_ship.logic
             DestroyedShipImage = Image.FromFile(destroyedImagePath);
         }
 
+        /// <summary>
+        /// анимирует гифку
+        /// </summary>
         public void AddMissAnimation(string gifPath, int row, int column, Control parent)
         {
             if (_activeAnimations.Exists(a => a.Row == row && a.Column == column)) return;
@@ -43,7 +46,9 @@ namespace battle_ship.logic
             anim.Start();
         }
 
-
+        /// <summary>
+        /// отрисовывает сетку и все объекты на ней
+        /// </summary>
         public void GridDrawing(Graphics graphics, int[,] grid)
         {
             for (int row = 0; row < _GridSize; row++)
@@ -98,6 +103,9 @@ namespace battle_ship.logic
             }
         }
 
+        /// <summary>
+        /// вычисляет, где именно нужно вызвать гифку
+        /// </summary>
         public void AddDestroyedShip(List<Point> shipCells)
         {
             foreach (var cell in shipCells)

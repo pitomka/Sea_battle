@@ -8,6 +8,9 @@ namespace battle_ship.logic
 {
     public class WinLose
     {
+        /// <summary>
+        /// проверяет полностью ли уничтожен флот на сетке
+        /// </summary>
         public bool FullDestroyed(int[,] playerGrid)
         {
             int size = playerGrid.GetLength(0);

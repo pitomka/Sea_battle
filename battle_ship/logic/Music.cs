@@ -51,9 +51,9 @@ namespace battle_ship.logic
                 _player.Play();
                 _currentPath = path;
             }
-            catch (Exception ex)
+            catch
             {
-                System.Diagnostics.Debug.WriteLine($"Music error: {ex.Message}");
+
             }
         }
 
@@ -71,6 +71,10 @@ namespace battle_ship.logic
             _currentPath = null;
         }
 
+        /// <summary>
+        /// программно изменяет громкость WAV-файла,
+        /// умножая его звуковые данные на определенный коэффициент
+        /// </summary>
         private static Stream AdjustVolume(string filePath, float volume)
         {
             if (volume >= 0.99f) return File.OpenRead(filePath);

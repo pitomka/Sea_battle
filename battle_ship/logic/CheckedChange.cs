@@ -10,6 +10,9 @@ namespace battle_ship.logic
 {
     public class CheckedChange
     {
+        /// <summary>
+        /// логика переключателей для выбора сложности игры
+        /// </summary>
         public void Checked_CheckBox(object sender, EventArgs e, CheckBox checkBoxEasy, CheckBox checkBoxMedium, CheckBox checkBoxHard)
         {
             CheckBox clicked = sender as CheckBox;

@@ -9,6 +9,9 @@ namespace battle_ship.logic
 {
     public class DrawHitPicture
     {
+        /// <summary>
+        /// рисует красные крестики на изображении корабля
+        /// </summary>
         public void PictureHit(Graphics graphics, int[,] grid, int shipX, int shipY, int shipWidth, int shipHeight, int CellSize, int GridSize)
         {
             int startCol = shipX / CellSize;

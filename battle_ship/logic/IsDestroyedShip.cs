@@ -11,6 +11,9 @@ namespace battle_ship.logic
 {
     public class IsDestroyedShip
     {
+        /// <summary>
+        /// роверяет, потоплен ли корабль целиком, в который только что попали
+        /// </summary>
         public bool IsDestroyed(int[,] grid, int row, int column, int SizeCell,
                         out PictureBox destroyedBox, List<PictureBox> enemyShipBoxes,
                         out List<Point> shipCells)

@@ -29,7 +29,9 @@ namespace battle_ship.logic
                     int c = wasHorizontal ? col + i : col;
 
                     if (r >= 0 && r < size && c >= 0 && c < size)
+                    {
                         grid[r, c] = 0;
+                    }
                 }
 
                 place_ship place = new place_ship();
@@ -41,7 +43,9 @@ namespace battle_ship.logic
                         int c = wasHorizontal ? col + i : col;
 
                         if (r >= 0 && r < size && c >= 0 && c < size)
+                        {
                             grid[r, c] = 1;
+                        }
                     }
                     return;
                 }

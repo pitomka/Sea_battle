@@ -12,6 +12,9 @@ namespace battle_ship.all_form
     {
         private const int ShipPadding = 2;
 
+        /// <summary>
+        /// ставит картинку корабля точно по центру клетки
+        /// </summary>
         public void CenterImage(PictureBox ship, int column, int row, int length, bool isHorizontal, int SizeCell)
         {
             int w = isHorizontal ? length * SizeCell - ShipPadding : SizeCell - ShipPadding;
