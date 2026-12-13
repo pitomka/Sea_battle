@@ -61,6 +61,23 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.button2 = new System.Windows.Forms.Button();
             this.label14 = new System.Windows.Forms.Label();
+            this.label51 = new System.Windows.Forms.Label();
+            this.label50 = new System.Windows.Forms.Label();
+            this.label49 = new System.Windows.Forms.Label();
+            this.label48 = new System.Windows.Forms.Label();
+            this.label47 = new System.Windows.Forms.Label();
+            this.label35 = new System.Windows.Forms.Label();
+            this.label36 = new System.Windows.Forms.Label();
+            this.label37 = new System.Windows.Forms.Label();
+            this.label38 = new System.Windows.Forms.Label();
+            this.label39 = new System.Windows.Forms.Label();
+            this.label40 = new System.Windows.Forms.Label();
+            this.label41 = new System.Windows.Forms.Label();
+            this.label42 = new System.Windows.Forms.Label();
+            this.label43 = new System.Windows.Forms.Label();
+            this.label44 = new System.Windows.Forms.Label();
+            this.label45 = new System.Windows.Forms.Label();
+            this.label46 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.Ship5_1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship1_4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship1_3)).BeginInit();
@@ -426,11 +443,198 @@
             this.label14.TabIndex = 76;
             this.label14.Text = "H";
             // 
+            // label51
+            // 
+            this.label51.AutoSize = true;
+            this.label51.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label51.Location = new System.Drawing.Point(509, 74);
+            this.label51.Name = "label51";
+            this.label51.Size = new System.Drawing.Size(27, 20);
+            this.label51.TabIndex = 161;
+            this.label51.Text = "17";
+            // 
+            // label50
+            // 
+            this.label50.AutoSize = true;
+            this.label50.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label50.Location = new System.Drawing.Point(479, 74);
+            this.label50.Name = "label50";
+            this.label50.Size = new System.Drawing.Size(27, 20);
+            this.label50.TabIndex = 160;
+            this.label50.Text = "16";
+            // 
+            // label49
+            // 
+            this.label49.AutoSize = true;
+            this.label49.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label49.Location = new System.Drawing.Point(451, 74);
+            this.label49.Name = "label49";
+            this.label49.Size = new System.Drawing.Size(27, 20);
+            this.label49.TabIndex = 159;
+            this.label49.Text = "15";
+            // 
+            // label48
+            // 
+            this.label48.AutoSize = true;
+            this.label48.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label48.Location = new System.Drawing.Point(421, 74);
+            this.label48.Name = "label48";
+            this.label48.Size = new System.Drawing.Size(27, 20);
+            this.label48.TabIndex = 158;
+            this.label48.Text = "14";
+            // 
+            // label47
+            // 
+            this.label47.AutoSize = true;
+            this.label47.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label47.Location = new System.Drawing.Point(391, 74);
+            this.label47.Name = "label47";
+            this.label47.Size = new System.Drawing.Size(27, 20);
+            this.label47.TabIndex = 157;
+            this.label47.Text = "13";
+            // 
+            // label35
+            // 
+            this.label35.AutoSize = true;
+            this.label35.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label35.Location = new System.Drawing.Point(361, 74);
+            this.label35.Name = "label35";
+            this.label35.Size = new System.Drawing.Size(27, 20);
+            this.label35.TabIndex = 156;
+            this.label35.Text = "12";
+            // 
+            // label36
+            // 
+            this.label36.AutoSize = true;
+            this.label36.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label36.Location = new System.Drawing.Point(331, 74);
+            this.label36.Name = "label36";
+            this.label36.Size = new System.Drawing.Size(27, 20);
+            this.label36.TabIndex = 155;
+            this.label36.Text = "11";
+            // 
+            // label37
+            // 
+            this.label37.AutoSize = true;
+            this.label37.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label37.Location = new System.Drawing.Point(301, 74);
+            this.label37.Name = "label37";
+            this.label37.Size = new System.Drawing.Size(27, 20);
+            this.label37.TabIndex = 154;
+            this.label37.Text = "10";
+            // 
+            // label38
+            // 
+            this.label38.AutoSize = true;
+            this.label38.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label38.Location = new System.Drawing.Point(276, 74);
+            this.label38.Name = "label38";
+            this.label38.Size = new System.Drawing.Size(18, 20);
+            this.label38.TabIndex = 153;
+            this.label38.Text = "9";
+            // 
+            // label39
+            // 
+            this.label39.AutoSize = true;
+            this.label39.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label39.Location = new System.Drawing.Point(246, 74);
+            this.label39.Name = "label39";
+            this.label39.Size = new System.Drawing.Size(18, 20);
+            this.label39.TabIndex = 152;
+            this.label39.Text = "8";
+            // 
+            // label40
+            // 
+            this.label40.AutoSize = true;
+            this.label40.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label40.Location = new System.Drawing.Point(216, 74);
+            this.label40.Name = "label40";
+            this.label40.Size = new System.Drawing.Size(18, 20);
+            this.label40.TabIndex = 151;
+            this.label40.Text = "7";
+            // 
+            // label41
+            // 
+            this.label41.AutoSize = true;
+            this.label41.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label41.Location = new System.Drawing.Point(186, 74);
+            this.label41.Name = "label41";
+            this.label41.Size = new System.Drawing.Size(18, 20);
+            this.label41.TabIndex = 150;
+            this.label41.Text = "6";
+            // 
+            // label42
+            // 
+            this.label42.AutoSize = true;
+            this.label42.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label42.Location = new System.Drawing.Point(156, 74);
+            this.label42.Name = "label42";
+            this.label42.Size = new System.Drawing.Size(18, 20);
+            this.label42.TabIndex = 149;
+            this.label42.Text = "5";
+            // 
+            // label43
+            // 
+            this.label43.AutoSize = true;
+            this.label43.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label43.Location = new System.Drawing.Point(126, 74);
+            this.label43.Name = "label43";
+            this.label43.Size = new System.Drawing.Size(18, 20);
+            this.label43.TabIndex = 148;
+            this.label43.Text = "4";
+            // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label44.Location = new System.Drawing.Point(94, 74);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(18, 20);
+            this.label44.TabIndex = 147;
+            this.label44.Text = "3";
+            // 
+            // label45
+            // 
+            this.label45.AutoSize = true;
+            this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label45.Location = new System.Drawing.Point(65, 74);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(18, 20);
+            this.label45.TabIndex = 146;
+            this.label45.Text = "2";
+            // 
+            // label46
+            // 
+            this.label46.AutoSize = true;
+            this.label46.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label46.Location = new System.Drawing.Point(36, 74);
+            this.label46.Name = "label46";
+            this.label46.Size = new System.Drawing.Size(18, 20);
+            this.label46.TabIndex = 145;
+            this.label46.Text = "1";
+            // 
             // arrangement_ship_extended
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1008, 729);
+            this.Controls.Add(this.label51);
+            this.Controls.Add(this.label50);
+            this.Controls.Add(this.label49);
+            this.Controls.Add(this.label48);
+            this.Controls.Add(this.label47);
+            this.Controls.Add(this.label35);
+            this.Controls.Add(this.label36);
+            this.Controls.Add(this.label37);
+            this.Controls.Add(this.label38);
+            this.Controls.Add(this.label39);
+            this.Controls.Add(this.label40);
+            this.Controls.Add(this.label41);
+            this.Controls.Add(this.label42);
+            this.Controls.Add(this.label43);
+            this.Controls.Add(this.label44);
+            this.Controls.Add(this.label45);
+            this.Controls.Add(this.label46);
             this.Controls.Add(this.label14);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.Ship5_1);
@@ -467,7 +671,7 @@
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "arrangement_ship_extended";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "arrangement_ship_extended";
+            this.Text = "Разместить корабли";
             ((System.ComponentModel.ISupportInitialize)(this.Ship5_1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship1_4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Ship1_3)).EndInit();
@@ -518,5 +722,22 @@
         private System.Windows.Forms.PictureBox Ship5_1;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.Label label51;
+        private System.Windows.Forms.Label label50;
+        private System.Windows.Forms.Label label49;
+        private System.Windows.Forms.Label label48;
+        private System.Windows.Forms.Label label47;
+        private System.Windows.Forms.Label label35;
+        private System.Windows.Forms.Label label36;
+        private System.Windows.Forms.Label label37;
+        private System.Windows.Forms.Label label38;
+        private System.Windows.Forms.Label label39;
+        private System.Windows.Forms.Label label40;
+        private System.Windows.Forms.Label label41;
+        private System.Windows.Forms.Label label42;
+        private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.Label label44;
+        private System.Windows.Forms.Label label45;
+        private System.Windows.Forms.Label label46;
     }
 }
