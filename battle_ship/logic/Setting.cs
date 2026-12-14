@@ -50,7 +50,7 @@ namespace battle_ship.logic
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Ошибка сохранения настроек: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(ex.Message.ToString());
                 }
             }
 
@@ -75,7 +75,7 @@ namespace battle_ship.logic
                 }
                 catch (Exception ex)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Ошибка загрузки настроек: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(ex.Message.ToString());
                 }
             }
         }

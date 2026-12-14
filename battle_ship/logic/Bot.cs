@@ -221,6 +221,7 @@ namespace battle_ship.logic
 
             if (damagedCells.Count == 0) return null;
 
+            // массивы смещений по направлениям (вверх, вниз, влево и вправо)
             int[] dRow = { -1, 1, 0, 0 };
             int[] dCol = { 0, 0, -1, 1 };
 

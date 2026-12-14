@@ -42,21 +42,24 @@
             // checkBoxEasy
             // 
             this.checkBoxEasy.AutoSize = true;
+            this.checkBoxEasy.BackColor = System.Drawing.Color.Transparent;
             this.checkBoxEasy.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.checkBoxEasy.ForeColor = System.Drawing.Color.White;
             this.checkBoxEasy.Location = new System.Drawing.Point(13, 70);
             this.checkBoxEasy.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.checkBoxEasy.Name = "checkBoxEasy";
             this.checkBoxEasy.Size = new System.Drawing.Size(114, 33);
             this.checkBoxEasy.TabIndex = 0;
             this.checkBoxEasy.Text = "Легкий";
-            this.checkBoxEasy.UseVisualStyleBackColor = true;
+            this.checkBoxEasy.UseVisualStyleBackColor = false;
             this.checkBoxEasy.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // checkBoxMedium
             // 
             this.checkBoxMedium.AutoSize = true;
-            this.checkBoxMedium.BackColor = System.Drawing.SystemColors.Control;
+            this.checkBoxMedium.BackColor = System.Drawing.Color.Transparent;
             this.checkBoxMedium.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.checkBoxMedium.ForeColor = System.Drawing.Color.White;
             this.checkBoxMedium.Location = new System.Drawing.Point(298, 70);
             this.checkBoxMedium.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.checkBoxMedium.Name = "checkBoxMedium";
@@ -69,20 +72,24 @@
             // checkBoxHard
             // 
             this.checkBoxHard.AutoSize = true;
+            this.checkBoxHard.BackColor = System.Drawing.Color.Transparent;
             this.checkBoxHard.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.checkBoxHard.ForeColor = System.Drawing.Color.White;
             this.checkBoxHard.Location = new System.Drawing.Point(622, 70);
             this.checkBoxHard.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.checkBoxHard.Name = "checkBoxHard";
             this.checkBoxHard.Size = new System.Drawing.Size(141, 33);
             this.checkBoxHard.TabIndex = 2;
             this.checkBoxHard.Text = "Тяжелый";
-            this.checkBoxHard.UseVisualStyleBackColor = true;
+            this.checkBoxHard.UseVisualStyleBackColor = false;
             this.checkBoxHard.CheckedChanged += new System.EventHandler(this.checkBox3_CheckedChanged);
             // 
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(7, 13);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(336, 33);
@@ -112,8 +119,10 @@
             // label2
             // 
             this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label2.Location = new System.Drawing.Point(12, 167);
+            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.Location = new System.Drawing.Point(7, 164);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(275, 33);
             this.label2.TabIndex = 6;
